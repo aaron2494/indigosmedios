@@ -46,11 +46,12 @@ export function Seguimiento() {
         });
 
         tl.fromTo(q(`.${s.emphasis}`), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.3);
-        if (mobile) tl.to(q(`.${s.work}`), { autoAlpha: 0.12, duration: 0.4 }, 3.9);
-        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, mobile ? 4 : 2.2);
+        if (mobile) tl.to(q(`.${s.work}`), { autoAlpha: 0, y: -40, duration: 0.4, ease: ease.soft }, 3.9);
+        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, mobile ? 4.3 : 2.2);
 
         // El cierre: el resumen sube y la mesa vuelve a encenderse.
-        const t = mobile ? 4.8 : 4.4;
+        // En mobile el texto entra más tarde: el informe espera a que se pueda leer.
+        const t = mobile ? 5.4 : 4.4;
         // y: 0 explícito: si no, GSAP suma el translateY(100%) del CSS como píxeles.
         tl.fromTo(q(`.${s.report}`), { yPercent: 100, y: 0 }, { yPercent: 0, duration: 0.9, ease: ease.cine }, t)
           .fromTo(q(`.${s.bar}`), { scaleX: 0 }, { scaleX: 1, duration: 0.3, stagger: 0.1, ease: ease.soft }, t + 0.8)

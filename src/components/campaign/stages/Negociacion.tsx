@@ -70,8 +70,8 @@ export function Negociacion() {
         });
 
         tl.fromTo(q(`.${s.stamp}`), { autoAlpha: 0, scale: 1.8, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: -8, duration: 0.25, ease: "power4.in" }, 3.6);
-        if (mobile) tl.to(box, { autoAlpha: 0.12, duration: 0.4 }, 3.9);
-        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, 4)
+        if (mobile) tl.to(box, { autoAlpha: 0, y: -40, duration: 0.4, ease: ease.soft }, 4);
+        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, mobile ? 4.4 : 4)
           .to({}, { duration: 0.6 });
       });
 

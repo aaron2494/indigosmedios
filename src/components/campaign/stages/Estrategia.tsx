@@ -52,9 +52,10 @@ export function Estrategia() {
           .to(q(`.${s.link}[data-chosen="false"]`), { opacity: 0.15, duration: 0.4 }, 2.6)
           .to(q(`.${s.node}[data-chosen="false"] > figure`), { opacity: 0.28, scale: 0.9, duration: 0.4 }, 2.6)
           .fromTo(q(`.${s.check}`), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, stagger: 0.08, ease: ease.soft }, 2.8);
-        // En mobile no entran mapa y texto a la vez: el mapa cede su lugar.
-        if (mobile) tl.to(q(`.${s.map}`), { autoAlpha: 0.12, duration: 0.4 }, 3.1);
-        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, 3.1)
+        // En mobile no entran mapa y texto a la vez: el mapa sale de cuadro del todo
+        // (atenuado sobre fotos no alcanzaba para leer) y recién ahí entra el texto.
+        if (mobile) tl.to(q(`.${s.map}`), { autoAlpha: 0, y: -40, duration: 0.4, ease: ease.soft }, 3.2);
+        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, mobile ? 3.6 : 3.1)
           .to({}, { duration: 0.6 });
       });
 

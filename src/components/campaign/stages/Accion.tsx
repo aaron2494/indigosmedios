@@ -52,8 +52,8 @@ export function Accion() {
           );
         });
 
-        if (mobile) tl.to(q(`.${s.scene}`), { autoAlpha: 0.12, duration: 0.4 }, 3.1);
-        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, 3.2)
+        if (mobile) tl.to(q(`.${s.scene}`), { autoAlpha: 0, y: -40, duration: 0.4, ease: ease.soft }, 3);
+        tl.fromTo(q(`.${s.service}`), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, mobile ? 3.4 : 3.2)
           .to({}, { duration: 0.6 });
       });
 

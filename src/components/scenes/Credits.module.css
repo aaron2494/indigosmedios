@@ -11,7 +11,7 @@
   font-size: clamp(40px, 5.6vw, 104px);
 }
 
-.promise .line:last-child {
+.promise :global(.line):last-child {
   color: var(--signal);
 }
 
@@ -21,7 +21,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .promise .line > span {
+  .promise :global(.line) > span {
     transform: translateY(110%);
   }
 }

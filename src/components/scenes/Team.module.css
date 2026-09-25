@@ -111,7 +111,7 @@
   .paper {
     clip-path: circle(0% at 50% 50%);
   }
-  .title .line > span {
+  .title :global(.line) > span {
     transform: translateY(110%);
   }
   .verbFrame {

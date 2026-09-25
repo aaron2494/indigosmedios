@@ -254,8 +254,8 @@
   .shade {
     visibility: visible;
   }
-  .lead .line > span,
-  .answer .line > span {
+  .lead :global(.line) > span,
+  .answer :global(.line) > span {
     transform: translateY(110%);
   }
   .strike {

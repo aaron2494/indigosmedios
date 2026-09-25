@@ -152,7 +152,7 @@
     opacity: 0;
     visibility: hidden;
   }
-  .question .line > span {
+  .question :global(.line) > span {
     transform: translateY(110%);
   }
 }

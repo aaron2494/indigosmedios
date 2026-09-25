@@ -241,7 +241,7 @@
     opacity: 0;
     visibility: hidden;
   }
-  .statement .line > span {
+  .statement :global(.line) > span {
     transform: translateY(110%);
   }
 

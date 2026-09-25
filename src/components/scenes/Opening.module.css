@@ -1,0 +1,390 @@
+.scene {
+  position: relative;
+  background: var(--ink);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.top {
+  position: absolute;
+  top: var(--gutter);
+  left: calc(var(--gutter) + 140px);
+  right: calc(var(--gutter) + 140px);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  z-index: 4;
+}
+
+/* ——— El nombre como máscara: adentro de INDIGO ya hay campañas moviéndose. ——— */
+.wordWrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin-top: -5vh;
+  z-index: 2;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  font-size: 27.5vw;
+  line-height: 0.8;
+  padding-top: 0.04em;
+  color: transparent;
+  background-image: linear-gradient(var(--signal), var(--signal)), var(--fill);
+  background-size: 100% 100%, 150% auto;
+  background-position: 0 0, 20% 50%;
+  background-blend-mode: multiply;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--paper) 22%, transparent);
+}
+
+.o {
+  display: inline-block;
+}
+
+/* La foto respira detrás de las letras. Transform = compositor, sin repintar. */
+@keyframes drift {
+  from {
+    transform: scale(1.1) translate3d(2%, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-2%, 0, 0);
+  }
+}
+
+/* Centrado sin transform: GSAP es dueño del transform de estas capas. */
+.headline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15vh;
+  text-align: center;
+  font-size: clamp(22px, 3.3vw, 54px);
+  line-height: 1.05;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* ——— La toma que se ve al atravesar la O. ——— */
+.entry {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.entryMedia {
+  width: 100%;
+  height: 100%;
+}
+
+/* Tinte índigo de la foto mientras se la ve a través de las letras. */
+.tint {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.entryLabel {
+  position: absolute;
+  left: 35%;
+  top: calc(73% + 14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+}
+
+.entryLabel i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+/* ——— Órbita: medios que pasan en profundidad. ——— */
+.orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+}
+
+/* Pares por detrás de la palabra, impares por delante: capas, no un plano. */
+.frame:nth-child(odd) {
+  z-index: 3;
+}
+
+.f0 { width: 22vw; aspect-ratio: 3 / 2; }
+.f1 { width: 13vw; aspect-ratio: 7 / 10; }
+.f2 { width: 24vw; aspect-ratio: 16 / 10; }
+.f3 { width: 13vw; aspect-ratio: 7 / 8; }
+.f4 { width: 16vw; aspect-ratio: 4 / 5; }
+.f5 { width: 22vw; aspect-ratio: 16 / 10; }
+.f6 { width: 14vw; aspect-ratio: 5 / 6; }
+
+.slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1.1em;
+  overflow: hidden;
+  font-size: clamp(48px, 9vw, 160px);
+  line-height: 1.1em;
+  text-align: center;
+  color: var(--paper);
+  z-index: 2;
+}
+
+.slotInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.slotInner > span {
+  height: 1.1em;
+  white-space: nowrap;
+}
+
+/* ——— El equipo y los años. ——— */
+.statement {
+  position: absolute;
+  inset: 0 calc(var(--gutter) + 120px) 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  z-index: 3;
+}
+
+.statement > p:first-child {
+  font-size: clamp(40px, 6.4vw, 120px);
+}
+
+.yearsBlock {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.years {
+  font-size: clamp(140px, 27vw, 460px);
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--muted);
+  z-index: 3;
+}
+
+.hint::after {
+  content: "";
+  width: 1px;
+  height: 36px;
+  background: var(--paper);
+  transform-origin: top;
+  animation: hint 2.2s var(--ease-inertia) infinite;
+}
+
+@keyframes hint {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+   
+
+/* Estados iniciales sólo si hay motion: sin JS de animación, todo queda legible. */
+@media (prefers-reduced-motion: no-preference) {
+  .entry,
+  .frame,
+  .slot,
+  .statement,
+  .yearsBlock,
+  .entryLabel {
+    z-index: 5;
+  }
+  /* La foto de entrada está visible desde el inicio: es lo que se ve dentro de las letras. */
+  .frame,
+  .slot,
+  .statement,
+  .yearsBlock,
+  .entryLabel {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .statement .line > span {
+    transform: translateY(110%);
+  }
+
+  /*
+   * Zoom fluido. Antes: texto con la foto adentro (background-clip + blend + stroke),
+   * que a 70x obliga a repintar la foto reescalada en cada frame → lag.
+   * Ahora: la foto es una capa propia debajo y el nombre es una cortina tinta con
+   * letras blancas en `darken` (letra blanca → se ve la foto; tinta → queda tinta).
+   * Escalar texto blanco plano es barato. Va por encima de .entry (z 5).
+   */
+  .wordWrap {
+    z-index: 6;
+    background: var(--ink);
+    mix-blend-mode: darken;
+  }
+  .word {
+    color: #fff;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-stroke: 0;
+  }
+  .top,
+  .headline,
+  .hint {
+    z-index: 7;
+  }
+  .entryMedia {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@media (max-width: 899px) {
+  .top {
+    top: calc(var(--gutter) + 44px);
+    left: var(--gutter);
+    right: var(--gutter);
+  }
+  .word {
+    font-size: 29vw;
+  }
+  /* En vertical las letras caen sobre la zona más oscura de la foto: tinte más claro. */
+  .tint {
+    background: color-mix(in oklab, var(--signal) 60%, white);
+  }
+  .headline {
+    bottom: 18vh;
+    padding: 0 var(--gutter);
+    font-size: 8.5vw;
+    text-align: center;
+    white-space: normal;
+  }
+  .hint {
+    bottom: calc(var(--gutter) + 36px);
+  }
+  .entryLabel {
+    left: 12%;
+    top: calc(69% + 12px);
+  }
+  .f0 { width: 52vw; }
+  .f1 { width: 34vw; }
+  .f2 { width: 56vw; }
+  .f3 { width: 32vw; }
+  .f4 { width: 40vw; }
+  .f5 { width: 54vw; }
+  .f6 { width: 36vw; }
+  .slot {
+    font-size: 13vw;
+  }
+  .statement {
+    inset: 0 var(--gutter);
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 6vh;
+  }
+  .statement > p:first-child {
+    font-size: 11vw;
+  }
+  .yearsBlock {
+    justify-items: start;
+  }
+  .years {
+    font-size: 42vw;
+  }
+}
+
+/* Sin movimiento: la misma historia, contada en una columna. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    overflow: visible;
+    padding: 18vh var(--gutter) 10vh;
+    display: grid;
+    gap: 8vh;
+  }
+  .top,
+  .wordWrap,
+  .headline,
+  .entry,
+  .orbit,
+  .slot,
+  .statement,
+  .entryLabel {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    margin: 0;
+  }
+  .headline {
+    white-space: normal;
+    text-align: center;
+  }
+  .entry {
+    height: 60vh;
+  }
+  .tint {
+    display: none;
+  }
+  .orbit {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .frame {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+  .slot {
+    height: auto;
+  }
+  .slotInner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3em;
+  }
+  .hint {
+    display: none;
+  }
+}

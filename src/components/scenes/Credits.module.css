@@ -1,0 +1,136 @@
+.scene {
+  position: relative;
+  padding: 12vh calc(var(--gutter) + 120px) 10vh var(--gutter);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.promise {
+  max-width: 14em;
+  font-size: clamp(40px, 5.6vw, 104px);
+}
+
+.promise .line:last-child {
+  color: var(--signal);
+}
+
+.kicker {
+  margin: 10vh 0 3vh;
+  color: var(--signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .promise .line > span {
+    transform: translateY(110%);
+  }
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  padding: 2.2vh 0 1.6vh;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  transition: opacity 0.7s var(--ease-inertia), color 0.7s var(--ease-inertia);
+}
+
+.name {
+  font-size: clamp(48px, 8.2vw, 160px);
+  white-space: nowrap;
+}
+
+.index {
+  align-self: start;
+  padding-top: 1.4em;
+}
+
+/* Al elegir a una persona, las otras se corren a un costado. */
+.dimmed .row {
+  opacity: 0.18;
+}
+
+.dimmed .on {
+  opacity: 1;
+  color: var(--signal);
+}
+
+.inline {
+  display: none;
+}
+
+.portrait {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(22vw, 340px);
+  aspect-ratio: 3 / 4;
+  margin: calc(min(22vw, 340px) * -0.66) 0 0 calc(min(22vw, 340px) * -0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50% 50% 50% 50%);
+  transition: clip-path 0.8s var(--ease-inertia);
+}
+
+.shotOn {
+  clip-path: inset(0 0 0 0);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  transition: transform 1.2s var(--ease-inertia);
+}
+
+.shotOn img {
+  transform: scale(1);
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  .scene {
+    padding-right: var(--gutter);
+  }
+  .promise {
+    font-size: 11vw;
+  }
+  .portrait {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 36px 1fr;
+    row-gap: 2vh;
+  }
+  .name {
+    font-size: 12.5vw;
+    white-space: normal;
+  }
+  .inline {
+    display: block;
+    grid-column: 2;
+    width: 58%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .inline img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dimmed .row {
+    opacity: 1;
+  }
+}

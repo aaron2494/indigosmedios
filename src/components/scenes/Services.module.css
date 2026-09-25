@@ -1,0 +1,353 @@
+.scene {
+  position: relative;
+  background: var(--ink);
+}
+
+/* ——— Parte 1: la frase ——— */
+.intro {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Opaco cuando se muestra: tapa a Experiencias mientras se va por detrás. */
+.bg {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+}
+
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--ink) 66%, transparent);
+}
+
+.statement {
+  position: absolute;
+  left: var(--gutter);
+  right: calc(var(--gutter) + 120px);
+  bottom: 12vh;
+  display: grid;
+  gap: 3vh;
+  font-weight: inherit;
+}
+
+.lead {
+  font-size: clamp(64px, 11vw, 210px);
+}
+
+.struck {
+  position: relative;
+  display: inline-block;
+}
+
+.strike {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 48%;
+  height: 0.08em;
+  background: var(--paper);
+  transform-origin: left center;
+}
+
+.answer {
+  font-size: clamp(32px, 4.8vw, 88px);
+  line-height: 1;
+}
+
+/* ——— Parte 2: la palabra fija ——— */
+.fixed {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.moment {
+  position: absolute;
+  top: calc(var(--gutter) + 56px);
+  left: var(--gutter);
+  height: 1.4em;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.momentInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.momentInner > span {
+  height: 1.4em;
+  line-height: 1.4em;
+}
+
+.onAir {
+  position: absolute;
+  top: calc(var(--gutter) + 50px);
+  right: calc(var(--gutter) + 150px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 5px;
+  border: 1px solid var(--live);
+  color: var(--live);
+  z-index: 4;
+}
+
+.onAir i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.pass {
+  position: absolute;
+  top: 100%;
+  overflow: hidden;
+}
+
+.pass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back {
+  left: 11vw;
+  width: 25vw;
+  aspect-ratio: 4 / 5;
+  z-index: 1;
+}
+
+.back img {
+  filter: grayscale(1) contrast(1.1) brightness(0.8);
+}
+
+.front {
+  right: 22vw;
+  width: 17vw;
+  aspect-ratio: 7 / 5;
+  z-index: 3;
+}
+
+/* Los pasos impares cruzan del otro lado: la escena no se repite. */
+.back[data-step="1"],
+.back[data-step="3"] {
+  left: auto;
+  right: 14vw;
+}
+.front[data-step="1"],
+.front[data-step="3"] {
+  right: auto;
+  left: 20vw;
+}
+
+.word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1em;
+  overflow: hidden;
+  font-size: 15vw;
+  line-height: 1em;
+  text-align: center;
+  color: var(--paper);
+  mix-blend-mode: difference;
+  z-index: 2;
+}
+
+.wordInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.wordInner > span {
+  height: 1em;
+  padding-top: 0.1em;
+}
+
+.copies {
+  position: absolute;
+  right: calc(var(--gutter) + 140px);
+  bottom: 6vh;
+  width: min(30vw, 440px);
+  height: 36vh;
+  z-index: 4;
+}
+
+.step {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+
+  font-size: 15px;
+  line-height: 1.1;
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+/* El título respira: una línea fina lo separa de la descripción. */
+.copyTitle {
+  font-size: clamp(26px, 2.2vw, 36px);
+  line-height: 1.05;
+  color: var(--paper);
+  padding-bottom: 18px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--paper) 22%, transparent);
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Relevo con Experiencias: la sección se monta sobre el último viewport de su pin.
+   * Transparente hasta fijarse, así no aparece una segunda copia de la foto subiendo.
+   */
+  .scene {
+    margin-top: -100svh;
+    background: transparent;
+  }
+  .fixed {
+    background: var(--ink);
+  }
+  .bg {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .shade,
+  .onAir,
+  .copy {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .shade {
+    visibility: visible;
+  }
+  .lead .line > span,
+  .answer .line > span {
+    transform: translateY(110%);
+  }
+  .strike {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 899px) {
+  .statement {
+    right: var(--gutter);
+  }
+  .lead {
+    font-size: 17vw;
+  }
+  .answer {
+    font-size: 9vw;
+  }
+  .onAir {
+    right: var(--gutter);
+    top: calc(var(--gutter) + 88px);
+  }
+  .word {
+    font-size: 16.5vw;
+    top: 47%;
+  }
+  .back {
+    left: 4vw;
+    width: 56vw;
+  }
+  .front {
+    right: 5vw;
+    width: 40vw;
+  }
+  .back[data-step="1"],
+  .back[data-step="3"] {
+    right: 4vw;
+  }
+  .front[data-step="1"],
+  .front[data-step="3"] {
+    left: 5vw;
+  }
+  .copies {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    bottom: 20vh;
+    height: 38vh;
+  }
+  .copy {
+    font-size: 25px;
+  }
+  .copyTitle {
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .fixed {
+    height: auto;
+    padding: 16vh var(--gutter) 10vh;
+  }
+  .bg {
+    position: relative;
+    height: 60vh;
+    margin-bottom: 6vh;
+  }
+  .statement,
+  .moment,
+  .onAir,
+  .word,
+  .copies {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: auto;
+    height: auto;
+  }
+  .pass {
+    display: none;
+  }
+  .momentInner,
+  .wordInner {
+    gap: 0.4em;
+  }
+  .copies {
+    display: grid;
+    gap: 6vh;
+    margin-top: 6vh;
+  }
+  .copy {
+    position: relative;
+  }
+}

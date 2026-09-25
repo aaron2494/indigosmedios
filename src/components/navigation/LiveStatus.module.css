@@ -1,0 +1,59 @@
+.live {
+  position: fixed;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) - 4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+/* Al aire: el único momento en que aparece el rojo. */
+.onAir {
+  background: var(--live);
+  animation-duration: 1s;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.3em;
+}
+
+.text {
+  display: block;
+  line-height: 1.3em;
+}
+
+.clock {
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 599px) {
+  .clock {
+    display: none;
+  }
+}

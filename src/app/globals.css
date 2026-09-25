@@ -1,0 +1,128 @@
+:root {
+  /* Color como sistema: noche (criterio), papel (lo humano), señal (lo que está vivo). */
+  --ink: #0a0920;
+  --ink-2: #16143d;
+  --paper: #eee8dc;
+  --paper-2: #e2dac9;
+  --signal: #5a4dff;
+  --live: #ff4d2e;
+  --fg: var(--paper);
+  --muted: color-mix(in oklab, var(--paper) 55%, transparent);
+
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --gutter: clamp(16px, 3vw, 44px);
+  --ease-inertia: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ink);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--ink);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+/* Tipografía del sistema — utilitarias, las escenas componen con ellas. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Máscara de línea: el texto entra desde abajo de su propia caja. */
+.line {
+  display: block;
+  overflow: hidden;
+  /* Aire para acentos en mayúsculas (Á, Ó) sin cambiar el interlineado. */
+  padding: 0.14em 0 0.06em;
+  margin-top: -0.14em;
+}
+.line > span {
+  display: block;
+  will-change: transform;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}

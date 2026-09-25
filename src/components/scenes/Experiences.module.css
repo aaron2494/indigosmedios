@@ -1,0 +1,130 @@
+.scene {
+  position: relative;
+  background: var(--ink);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.header {
+  position: absolute;
+  left: var(--gutter);
+  top: 18vh;
+  width: 26vw;
+  display: grid;
+  gap: 2.4vh;
+  z-index: 2;
+  /* Las fotos pasan por debajo del título: se lee sobre cualquier imagen. */
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.title {
+  font-size: clamp(36px, 4.4vw, 80px);
+  line-height: 1;
+}
+
+.count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 3.2vw;
+  padding: 0 30vw 0 32vw;
+  will-change: transform;
+}
+
+.frame {
+  flex: none;
+}
+
+.frame img {
+  transform: scale(1.18);
+}
+
+/* Ritmo de montaje: planos largos, cortos y cerrados, a distintas alturas. */
+.tall {
+  height: 68vh;
+  aspect-ratio: 3 / 4;
+  align-self: flex-start;
+  margin-top: 14vh;
+}
+.wide {
+  height: 50vh;
+  aspect-ratio: 16 / 10;
+  align-self: flex-end;
+  margin-bottom: 10vh;
+}
+.small {
+  height: 34vh;
+  aspect-ratio: 1;
+  margin-top: -18vh;
+}
+/* Misma proporción que el viewport: al crecer queda idéntica al fondo de Servicios. */
+.final {
+  height: 56vh;
+  width: 56vw;
+  z-index: 1;
+}
+
+@media (max-width: 899px) {
+  .header {
+    top: calc(var(--gutter) + 56px);
+    width: auto;
+    right: var(--gutter);
+  }
+  .title {
+    font-size: 9vw;
+  }
+  .track {
+    padding: 14vh 20vw 0 var(--gutter);
+    gap: 5vw;
+  }
+  .tall {
+    height: 48vh;
+    margin-top: 30vh;
+  }
+  .wide {
+    height: 30vh;
+    margin-bottom: 12vh;
+  }
+  .small {
+    height: 24vh;
+    margin-top: 0;
+  }
+  .final {
+    height: 44vh;
+    width: 44vw;
+  }
+}
+
+/* Sin motion: galería horizontal nativa, el usuario la recorre a mano. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    padding: 14vh 0 10vh;
+  }
+  .header {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: 0 var(--gutter) 5vh;
+  }
+  .track {
+    position: relative;
+    height: 70vh;
+    overflow-x: auto;
+    padding: 0 var(--gutter);
+  }
+}

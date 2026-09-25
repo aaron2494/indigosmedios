@@ -1,0 +1,151 @@
+.scene {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4vh;
+  padding: 26vh var(--gutter) 16vh;
+  text-align: center;
+}
+
+/* El hilo de toda la campaña termina acá. */
+.thread {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 22vh;
+  width: 1px;
+  background: var(--graphite);
+  transform-origin: top;
+}
+
+.pulse {
+  position: absolute;
+  left: 50%;
+  top: 22vh;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--indigo-ink);
+}
+
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--indigo-ink);
+  animation: ring 2s var(--ease-inertia) infinite;
+}
+
+@keyframes ring {
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+.headline {
+  font-size: clamp(52px, 8.4vw, 160px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.channels {
+  display: grid;
+  justify-items: center;
+  gap: 2.4vh;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 30px 16px 22px;
+  background: var(--indigo-ink);
+  color: var(--sheet);
+  text-align: left;
+  transition: transform 0.6s var(--ease-inertia), box-shadow 0.6s var(--ease-inertia);
+}
+
+.whatsapp:hover,
+.whatsapp:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -22px var(--indigo-ink);
+  outline: none;
+}
+
+.whatsapp > span {
+  display: grid;
+  gap: 4px;
+}
+
+.channelName {
+  font-size: clamp(30px, 3vw, 48px);
+}
+
+.icon {
+  width: 38px;
+  height: 38px;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  border-bottom: 1px solid color-mix(in oklab, var(--graphite) 30%, transparent);
+  padding-bottom: 4px;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+.mail:hover {
+  color: var(--indigo-ink);
+  border-color: var(--indigo-ink);
+}
+
+.iconSmall {
+  width: 20px;
+  height: 20px;
+}
+
+.footer {
+  position: absolute;
+  left: calc(var(--gutter) + 150px);
+  right: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--pencil);
+}
+
+.footer a:hover {
+  color: var(--indigo-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse,
+  .channels > * {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .thread {
+    transform: scaleY(0);
+  }
+  .headline :global(.line) > span {
+    transform: translateY(110%);
+  }
+}
+
+@media (max-width: 899px) {
+  .headline {
+    font-size: 13vw;
+  }
+  .footer {
+    left: var(--gutter);
+    flex-direction: column;
+    align-items: center;
+  }
+}

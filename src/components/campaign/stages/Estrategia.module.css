@@ -1,0 +1,137 @@
+.copyCol {
+  position: absolute;
+  left: calc(var(--gutter) + 150px);
+  top: 14vh;
+  bottom: 10vh;
+  width: 34vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.intro {
+  display: grid;
+  gap: 2vh;
+}
+
+.map {
+  position: absolute;
+  right: calc(var(--gutter) + 20px);
+  top: 50%;
+  width: min(74vh, 48vw);
+  aspect-ratio: 1;
+  margin-top: calc(min(74vh, 48vw) / -2 + 3vh);
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.link {
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  margin: -11% 0 0 -11%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--indigo-ink);
+  color: var(--sheet);
+  font-size: clamp(16px, 1.6vw, 26px);
+  text-align: center;
+  z-index: 2;
+}
+
+/* El wrapper centra; GSAP anima la figura de adentro. */
+.node {
+  position: absolute;
+  width: 19%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.node figure {
+  aspect-ratio: 5 / 4;
+}
+
+.check {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--indigo-ink);
+  color: var(--sheet);
+  font-size: 14px;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *,
+  .center,
+  .node > figure,
+  .check,
+  .service {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .link {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (max-width: 899px) {
+  .copyCol {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: 11vh;
+    bottom: 8vh;
+    width: auto;
+  }
+  .map {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 5vh;
+    width: 92vw;
+    margin: 0 0 0 -46vw;
+  }
+  .node {
+    width: 23%;
+  }
+  .center {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyCol {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 14vh var(--gutter) 4vh;
+  }
+  .map {
+    position: relative;
+    inset: auto;
+    margin: 0 auto 10vh;
+  }
+}

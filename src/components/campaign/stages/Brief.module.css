@@ -1,0 +1,212 @@
+.desk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 9vh;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sheet {
+  position: relative;
+  width: min(720px, 56vw);
+  min-height: 66vh;
+  pointer-events: auto;
+  padding: 44px 56px 40px;
+  display: grid;
+  align-content: start;
+  gap: 4vh;
+  z-index: 2;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in oklab, var(--graphite) 15%, transparent);
+  color: var(--pencil);
+}
+
+.opening {
+  min-height: 2.3em;
+  font-size: clamp(24px, 2.4vw, 40px);
+  line-height: 1.15;
+  color: var(--pencil);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--indigo-ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5.2vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+/* Notas al margen: la tinta índigo de quien lee el brief. */
+.notes {
+  position: absolute;
+  top: 34%;
+  right: -150px;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.note {
+  position: relative;
+  font-size: 26px;
+  color: var(--indigo-ink);
+  transform: rotate(-3deg);
+}
+
+.note svg {
+  position: absolute;
+  left: -4px;
+  right: -6px;
+  bottom: -6px;
+  width: calc(100% + 10px);
+  height: 10px;
+}
+
+.note path {
+  fill: none;
+  stroke: var(--indigo-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.statement {
+  margin-top: auto;
+  max-width: 26em;
+  font-size: 15px;
+  color: var(--pencil);
+}
+
+.ref {
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+}
+
+.ref:nth-of-type(1),
+.ref:nth-of-type(5) {
+  aspect-ratio: 4 / 3;
+}
+
+.stamp {
+  position: absolute;
+  top: -46px;
+  right: -60px;
+  width: 136px;
+  height: 136px;
+  rotate: -12deg;
+  fill: none;
+  stroke: var(--indigo-ink);
+  stroke-width: 2;
+  mix-blend-mode: multiply;
+}
+
+.stamp text {
+  fill: var(--indigo-ink);
+  stroke: none;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.stamp .stampNum {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ref,
+  .note,
+  .stamp,
+  .statement {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .note path {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (max-width: 899px) {
+  .desk {
+    padding-top: 8vh;
+  }
+  .sheet {
+    width: calc(100% - 2 * var(--gutter));
+    min-height: 70vh;
+    padding: 28px 24px;
+    gap: 3vh;
+  }
+  .opening {
+    font-size: 6.2vw;
+  }
+  .headline {
+    font-size: 11vw;
+  }
+  .notes {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .note {
+    font-size: 20px;
+  }
+  .ref {
+    width: 30vw !important;
+  }
+  .ref:nth-of-type(n + 3) {
+    display: none;
+  }
+  .ref:nth-of-type(1) {
+    left: 2% !important;
+    top: 2% !important;
+  }
+  .ref:nth-of-type(2) {
+    left: auto !important;
+    right: 3%;
+    top: 84% !important;
+  }
+  .stamp {
+    top: -40px;
+    right: -8px;
+    width: 104px;
+    height: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk {
+    position: relative;
+    padding: 16vh 0 10vh;
+  }
+  .caret {
+    display: none;
+  }
+}

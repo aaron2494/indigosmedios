@@ -1,0 +1,128 @@
+.wall {
+  position: absolute;
+  /* Arriba deja lugar al contador de días. */
+  inset: calc(var(--gutter) + 72px) calc(var(--gutter) + 24px) 7vh calc(var(--gutter) + 150px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--sheet) 12%, transparent);
+}
+
+.screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.7) contrast(1.05);
+}
+
+/* Capa índigo: el color de la marca en todas las pantallas a la vez. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--indigo-ink);
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.screen figcaption {
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sheet);
+}
+
+.screen figcaption i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sheet);
+  animation: live 1.2s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* "Al aire" se lee sobre cualquier pantalla. */
+.cue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  font-size: clamp(80px, 15vw, 280px);
+  color: var(--sheet);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cueDot {
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live 1s ease-in-out infinite;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen,
+  .screen img:last-of-type,
+  .cue {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 899px) {
+  .wall {
+    inset: 11vh var(--gutter) 6vh;
+    gap: 6px;
+  }
+  .screen figcaption {
+    font-size: 8px;
+    left: 6px;
+    top: 5px;
+  }
+  .cue {
+    font-size: 19vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall {
+    position: relative;
+    inset: auto;
+    height: 80vh;
+    margin: 12vh var(--gutter) 0;
+  }
+  .screen img:last-of-type {
+    display: none;
+  }
+}

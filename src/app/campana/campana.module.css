@@ -1,0 +1,21 @@
+/*
+ * Sistema de la Demo 2: mesa de trabajo editorial.
+ * Papel y grafito para "antes de salir al aire"; noche para "durante".
+ * Una sola tinta de color: el índigo de quien anota.
+ */
+.campaign {
+  --desk: #ebe5d8;
+  --sheet: #f7f3ea;
+  --graphite: #1c1b24;
+  --pencil: color-mix(in oklab, var(--graphite) 55%, transparent);
+  --indigo-ink: #3a2ee0;
+  --night: #0c0b1c;
+  --font-mono-stack: var(--font-mono), ui-monospace, monospace;
+
+  min-height: 100svh;
+  color: var(--graphite);
+  background-color: var(--desk);
+  /* Cuadrícula de cuaderno: la mesa donde se arma la campaña. */
+  background-image: radial-gradient(color-mix(in oklab, var(--graphite) 13%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}

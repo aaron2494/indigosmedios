@@ -301,11 +301,11 @@
     left: var(--gutter);
     right: var(--gutter);
     width: auto;
-    bottom: 20vh;
+    bottom: 14vh;
     height: 38vh;
   }
   .copy {
-    font-size: 25px;
+    font-size: 22px;
   }
   .copyTitle {
     padding-bottom: 12px;

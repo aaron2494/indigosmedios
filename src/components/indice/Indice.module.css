@@ -1,0 +1,557 @@
+/* ——— Página ——— */
+.page {
+  padding: 0 var(--gutter) calc(var(--gutter) * 5);
+}
+
+.nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: var(--gutter) 0;
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  font-size: 26px;
+  letter-spacing: 0;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.dim {
+  color: var(--muted-w);
+}
+
+.digits {
+  font-variant-numeric: tabular-nums;
+}
+
+/* El punto rojo es lo único "en vivo" del sistema; el protagonista es el índigo. */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  vertical-align: 0.05em;
+}
+
+.pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ——— Hero: quiénes somos + qué le pasa a tu campaña ahora ——— */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: end;
+  gap: var(--gutter);
+  padding: clamp(24px, 5vh, 64px) 0 clamp(40px, 8vh, 96px);
+}
+
+.intro {
+  display: grid;
+  gap: 20px;
+}
+
+.kicker {
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(40px, 6.2vw, 104px);
+  line-height: 0.98;
+  max-width: 11ch;
+}
+
+.caption {
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.4;
+}
+
+.caption s {
+  text-decoration-thickness: 1px;
+  color: var(--muted-w);
+}
+
+/* ——— Tarjeta "Tu campaña, ahora" ——— */
+.card {
+  --on-indigo: color-mix(in oklab, var(--paper-w) 78%, transparent);
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: var(--indigo-w);
+  color: var(--paper-w);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  white-space: nowrap;
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cardHead > span:last-child {
+  color: var(--on-indigo);
+}
+
+.monitor {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--ink-w) 40%, var(--indigo-w));
+}
+
+.monitor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1;
+  transition:
+    opacity 0.7s,
+    scale 3.6s linear;
+}
+
+.monitor img[data-active] {
+  opacity: 1;
+  scale: 1.08;
+}
+
+.pause {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 9px;
+  background: var(--ink-w);
+  color: var(--paper-w);
+  font-family: var(--font-mono-stack);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--paper-w);
+  outline-offset: 2px;
+}
+
+.audience {
+  font-size: 18px;
+  line-height: 1.35;
+  min-height: 2.7em;
+}
+
+.media {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.media li {
+  padding: 5px 9px;
+  border: 1px solid var(--on-indigo);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+.media li[data-active] {
+  background: var(--paper-w);
+  color: var(--indigo-w);
+}
+
+.watch {
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in oklab, var(--paper-w) 30%, transparent);
+  font-size: 14px;
+  color: var(--on-indigo);
+}
+
+/* ——— Lista ——— */
+.list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  border-top: 1px solid var(--rule-w);
+}
+
+.row {
+  border-bottom: 1px solid var(--rule-w);
+  transition: opacity 0.5s var(--ease-inertia);
+}
+
+/* Con una fila abierta, el resto se corre a un costado — sin desaparecer. */
+.list[data-has-open] .row:not([data-open]) {
+  opacity: 0.5;
+}
+.list[data-has-open] .row:not([data-open]):hover {
+  opacity: 1;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.6rem 0 0.25rem;
+  text-align: left;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--indigo-w);
+  outline-offset: 4px;
+}
+
+.num,
+.tag {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-w);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.word {
+  font-size: clamp(44px, 9vw, 150px);
+  transition: color 0.4s var(--ease-inertia);
+}
+
+.trigger:hover .word,
+.row[data-open] .word {
+  color: var(--indigo-w);
+}
+
+/* ——— Panel desplegable: 0fr → 1fr, sin medir alturas ——— */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease-inertia);
+}
+
+.row[data-open] > .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.panelBody {
+  padding: 12px 0 clamp(36px, 7vh, 72px) 3.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s,
+    transform 0.8s var(--ease-inertia);
+}
+
+.row[data-open] .panelBody {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.title {
+  font-size: clamp(26px, 2.8vw, 42px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.copy .title {
+  margin-bottom: 6px;
+}
+
+/* Servicio: texto + dos imágenes */
+.service,
+.team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.pair img,
+.strip img,
+.members img {
+  width: 100%;
+  object-fit: cover;
+  background: var(--rule-w);
+}
+
+.pair img[data-shape="tall"] {
+  aspect-ratio: 4 / 5;
+}
+.pair img[data-shape="wide"] {
+  aspect-ratio: 7 / 5;
+}
+
+/* Experiencias: una tira que se desliza, no una grilla */
+.strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+/* El ancho va en `width` (no en flex-basis): con width: 100% el min-width automático lo estira. */
+.strip img {
+  flex: none;
+  width: clamp(180px, 22vw, 320px);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+}
+
+.strip:focus-visible {
+  outline: 2px solid var(--indigo-w);
+  outline-offset: 4px;
+}
+
+/* Equipo */
+.members {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.members img {
+  aspect-ratio: 3 / 4;
+}
+
+.members span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ——— Contacto ——— */
+.contact {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 28px;
+  padding-top: clamp(80px, 16vh, 180px);
+}
+
+.question {
+  font-size: clamp(36px, 5.4vw, 84px);
+  line-height: 1;
+  max-width: 12ch;
+}
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.channels a:hover {
+  color: var(--indigo-w);
+}
+
+/* Contacto siempre a mano; la nota promete sólo lo que el horario permite. */
+.dock {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--ink-w);
+  color: var(--paper-w);
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    opacity 0.4s,
+    translate 0.6s var(--ease-inertia);
+}
+
+.dock[data-hidden] {
+  opacity: 0;
+  translate: 0 16px;
+  pointer-events: none;
+  visibility: hidden;
+  transition-property: opacity, translate, visibility;
+  transition-delay: 0s, 0s, 0.4s;
+}
+
+.dockNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 6px;
+  color: color-mix(in oklab, var(--paper-w) 70%, transparent);
+}
+
+.dockNote::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--paper-w) 45%, transparent);
+}
+
+.dock[data-on] .dockNote::before {
+  background: #3ddc84;
+}
+
+.dock a:hover {
+  color: color-mix(in oklab, var(--indigo-w) 40%, var(--paper-w));
+}
+
+/* ——— Imagen que sigue al cursor (detrás de la tipografía) ——— */
+.follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: clamp(220px, 19vw, 320px);
+  aspect-ratio: 4 / 5;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.follower[data-on] {
+  opacity: 1;
+}
+
+.follower img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.08;
+  transition:
+    opacity 0.35s,
+    scale 0.8s var(--ease-inertia);
+}
+
+.follower img[data-active] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ——— Tablet / mobile ——— */
+@media (max-width: 899px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 699px) {
+  .nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .trigger {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .tag {
+    grid-column: 2;
+    padding-bottom: 4px;
+  }
+
+  .panelBody {
+    padding-left: 0;
+  }
+
+  .service,
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dockNote {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .word,
+  .panel,
+  .panelBody,
+  .monitor img,
+  .media li {
+    transition: none;
+  }
+
+  .pulse {
+    animation: none;
+  }
+}

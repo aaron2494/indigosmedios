@@ -6,9 +6,9 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Sólo en desarrollo: inspeccionar pins desde la consola (`__ST.getAll()`).
+// Sólo en desarrollo: inspeccionar desde la consola (`__ST.getAll()`, `__gsap.ticker.tick()`).
 if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
-  (window as unknown as { __ST: typeof ScrollTrigger }).__ST = ScrollTrigger;
+  Object.assign(window, { __ST: ScrollTrigger, __gsap: gsap });
 }
 
 /** Curvas de la marca: inercia y cine. Nada de bounce. */

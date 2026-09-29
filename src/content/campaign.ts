@@ -29,6 +29,18 @@ export const stages: { id: StageId; label: string; days: [number, number] }[] = 
   { id: "contacto", label: "Contacto", days: [1, 1] },
 ];
 
+/**
+ * El menú del brief sobre el recorrido de la campaña: cada sección apunta a donde
+ * empieza y se marca mientras dura cualquiera de sus etapas.
+ */
+export const sections: { label: string; target: string; covers: string[] }[] = [
+  { label: "Home", target: "marca", covers: ["marca"] },
+  { label: "Indigo", target: "indigo", covers: ["indigo"] },
+  { label: "Experiencias", target: "resultado", covers: ["resultado"] },
+  { label: "Servicios", target: "plan", covers: ["plan", "estrategia", "negociacion", "medios", "accion", "seguimiento"] },
+  { label: "Contacto", target: "contacto", covers: ["contacto"] },
+];
+
 export const TOTAL_DAYS = 90;
 /** Las etapas "reales" de la campaña (sin contacto). */
 export const CAMPAIGN_STAGES = stages.length - 1;

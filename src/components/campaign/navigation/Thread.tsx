@@ -5,7 +5,7 @@ import Link from "next/link";
 import { gsap, ScrollTrigger, useGSAP } from "@/animation/gsap";
 import { useCampaign } from "@/animation/campaignStore";
 import { useScrollTo } from "@/components/layout/SmoothScroll";
-import { CAMPAIGN_STAGES, TOTAL_DAYS, stages } from "@/content/campaign";
+import { CAMPAIGN_STAGES, TOTAL_DAYS, sections, stages } from "@/content/campaign";
 import s from "./Thread.module.css";
 
 const pad = (n: number, len = 3) => String(n).padStart(len, "0");
@@ -19,7 +19,26 @@ export function Thread() {
   const scrollTo = useScrollTo();
   const [knots, setKnots] = useState<number[]>([]);
   const [open, setOpen] = useState(false);
+  const [section, setSection] = useState(sections[0].label);
   const root = useRef<HTMLElement>(null);
+
+  // El menú del brief marca la sección que cruza el medio de la pantalla.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (items) =>
+        items.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const hit = sections.find((sec) => sec.covers.includes(e.target.id));
+          if (hit) setSection(hit.label);
+        }),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.flatMap((sec) => sec.covers).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
   const fill = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
@@ -74,6 +93,19 @@ export function Thread() {
           <span className={s.demo}>Demo 2 — La campaña</span>
         </div>
 
+        <nav className={s.menu} aria-label="Secciones">
+          {sections.map((sec) => (
+            <button
+              key={sec.label}
+              className={s.menuItem}
+              onClick={() => go(sec.target)}
+              aria-current={section === sec.label ? "true" : undefined}
+            >
+              {sec.label}
+            </button>
+          ))}
+        </nav>
+
         <button className={s.counter} onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Etapas de la campaña">
           <span className={s.counterStage}>
             {isContact ? "Tu campaña" : `Etapa ${pad(stage + 1, 2)}/${pad(CAMPAIGN_STAGES, 2)}`} · {current.label}
@@ -111,11 +143,16 @@ export function Thread() {
 
       <div className={`${s.sheet} ${open ? s.sheetOpen : ""}`} aria-hidden={!open}>
         <ol>
-          {stages.map((st, i) => (
-            <li key={st.id}>
-              <button className={`display ${s.sheetItem}`} onClick={() => go(st.id)} tabIndex={open ? 0 : -1}>
+          {sections.map((sec, i) => (
+            <li key={sec.label}>
+              <button
+                className={`display ${s.sheetItem}`}
+                onClick={() => go(sec.target)}
+                tabIndex={open ? 0 : -1}
+                aria-current={section === sec.label ? "true" : undefined}
+              >
                 <span className={s.sheetNum}>{pad(i + 1, 2)}</span>
-                {st.label}
+                {sec.label}
               </button>
             </li>
           ))}

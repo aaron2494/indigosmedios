@@ -34,6 +34,44 @@
   opacity: 0.6;
 }
 
+/* El menú del brief, centrado arriba. */
+.menu {
+  position: absolute;
+  top: calc(var(--gutter) + 6px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 20px;
+}
+
+.menuItem {
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  transition:
+    opacity 0.3s,
+    border-color 0.3s;
+}
+
+.menuItem:hover,
+.menuItem[aria-current] {
+  opacity: 1;
+}
+
+.menuItem[aria-current] {
+  border-color: currentColor;
+}
+
+@media (max-width: 1100px) {
+  .demo {
+    display: none;
+  }
+}
+
 .counter {
   position: absolute;
   top: var(--gutter);
@@ -152,7 +190,8 @@
 
 @media (max-width: 899px) {
   .rail,
-  .demo {
+  .demo,
+  .menu {
     display: none;
   }
   .wordmark {
@@ -203,6 +242,9 @@
     gap: 10px;
     font-size: 12vw;
     padding: 0.03em 0;
+  }
+  .sheetItem[aria-current] {
+    color: color-mix(in oklab, var(--indigo-ink) 45%, white);
   }
   .sheetNum {
     font-family: var(--font-mono-stack);

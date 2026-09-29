@@ -3,29 +3,6 @@
   padding: 0 var(--gutter) calc(var(--gutter) * 5);
 }
 
-.nav {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: var(--gutter) 0;
-  font-family: var(--font-mono-stack);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.wordmark {
-  font-size: 26px;
-  letter-spacing: 0;
-}
-
-.nav a:hover {
-  text-decoration: underline;
-}
-
 .dim {
   color: var(--muted-w);
 }
@@ -54,20 +31,64 @@
   }
 }
 
-/* ——— Hero: quiénes somos + qué le pasa a tu campaña ahora ——— */
+/* ——— Navegación del brief: fija arriba, marca dónde estás ——— */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 14px var(--gutter);
+  background: color-mix(in oklab, var(--paper-w) 90%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.menu a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.menu a[aria-current] {
+  color: var(--indigo-w);
+  border-color: var(--indigo-w);
+}
+
+/* ——— Home: INDIGO + slogan protagonistas, la tarjeta al lado ——— */
 .hero {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
   align-items: end;
   gap: var(--gutter);
-  padding: clamp(24px, 5vh, 64px) 0 clamp(40px, 8vh, 96px);
+  padding: clamp(16px, 3vh, 40px) 0 clamp(40px, 8vh, 96px);
+  scroll-margin-top: 60px;
 }
 
 .intro {
   display: grid;
-  gap: 20px;
+  gap: 18px;
 }
 
 .kicker {
@@ -77,20 +98,33 @@
   text-transform: uppercase;
 }
 
+.brand {
+  display: grid;
+  gap: 10px;
+  font-weight: inherit;
+}
+
+.wordmark {
+  font-size: clamp(96px, 15vw, 260px);
+  color: var(--indigo-w);
+}
+
 .headline {
-  font-size: clamp(40px, 6.2vw, 104px);
-  line-height: 0.98;
-  max-width: 11ch;
+  font-size: clamp(28px, 3.2vw, 54px);
+  line-height: 1;
+}
+
+.pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: clamp(20px, 2vw, 32px);
 }
 
 .caption {
   font-size: clamp(17px, 1.4vw, 21px);
   line-height: 1.4;
-}
-
-.caption s {
-  text-decoration-thickness: 1px;
-  color: var(--muted-w);
+  max-width: 34ch;
 }
 
 /* ——— Tarjeta "Tu campaña, ahora" ——— */
@@ -199,15 +233,127 @@
   color: var(--on-indigo);
 }
 
-/* ——— Servicios: las dos columnas del brief ——— */
-.services {
+/* ——— Secciones ——— */
+.section,
+.contact {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(28px, 5vh, 56px);
-  padding-bottom: clamp(56px, 10vh, 120px);
+  gap: clamp(24px, 4vh, 48px);
+  padding-top: clamp(72px, 12vh, 140px);
+  scroll-margin-top: 20px;
 }
 
+.label {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-w);
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-w);
+}
+
+/* ——— Indigo: quiénes somos ——— */
+.bigTitle {
+  display: grid;
+  font-size: clamp(52px, 9.5vw, 170px);
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.teamCopy {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.philosophy {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.2;
+}
+
+.verbs {
+  list-style: none;
+  display: grid;
+  margin: 10px 0;
+  font-size: clamp(40px, 4.6vw, 80px);
+  color: var(--indigo-w);
+}
+
+.members {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.members img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--rule-w);
+}
+
+.members span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ——— Experiencias: grilla de impacto, sólo fotos ——— */
+.galleryTitle {
+  font-size: clamp(32px, 4.4vw, 72px);
+  line-height: 1;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(140px, 17vw, 260px);
+  grid-auto-flow: dense;
+  gap: 10px;
+}
+
+.grid li {
+  overflow: hidden;
+  background: var(--rule-w);
+}
+
+/* Composición fija para las primeras 8 (4×4 sin huecos); las que se sumen fluyen debajo. */
+.grid li:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+.grid li:nth-child(2) { grid-area: 1 / 2 / 2 / 4; }
+.grid li:nth-child(3) { grid-area: 1 / 4 / 2 / 5; }
+.grid li:nth-child(4) { grid-area: 2 / 4 / 4 / 5; }
+.grid li:nth-child(5) { grid-area: 2 / 2 / 3 / 4; }
+.grid li:nth-child(6) { grid-area: 4 / 4 / 5 / 5; }
+.grid li:nth-child(7) { grid-area: 3 / 1 / 5 / 2; }
+.grid li:nth-child(8) { grid-area: 3 / 2 / 5 / 4; }
+
+.grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-inertia);
+}
+
+.grid li:hover img {
+  scale: 1.04;
+}
+
+/* ——— Servicios: las dos columnas del brief ——— */
 .servicesTitle {
   font-weight: inherit;
   font-size: clamp(36px, 5.2vw, 88px);
@@ -238,13 +384,13 @@
   padding-top: 20px;
 }
 
+.column:first-child {
+  padding-right: var(--gutter);
+}
+
 .column + .column {
   padding-left: var(--gutter);
   border-left: 1px solid var(--rule-w);
-}
-
-.column:first-child {
-  padding-right: var(--gutter);
 }
 
 .colHead {
@@ -266,6 +412,7 @@
 }
 
 .service {
+  position: relative;
   display: grid;
   gap: 8px;
   max-width: 48ch;
@@ -284,6 +431,14 @@
   align-self: center;
 }
 
+.num {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--muted-w);
+}
+
 .serviceTitle {
   font-size: clamp(20px, 1.6vw, 26px);
   line-height: 1.1;
@@ -293,185 +448,7 @@
   color: color-mix(in oklab, var(--ink-w) 80%, transparent);
 }
 
-/* ——— Lista ——— */
-.list {
-  position: relative;
-  z-index: 1;
-  list-style: none;
-  border-top: 1px solid var(--rule-w);
-}
-
-.row {
-  border-bottom: 1px solid var(--rule-w);
-  transition: opacity 0.5s var(--ease-inertia);
-}
-
-/* Con una fila abierta, el resto se corre a un costado — sin desaparecer. */
-.list[data-has-open] .row:not([data-open]) {
-  opacity: 0.5;
-}
-.list[data-has-open] .row:not([data-open]):hover {
-  opacity: 1;
-}
-
-.trigger {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  width: 100%;
-  padding: 0.6rem 0 0.25rem;
-  text-align: left;
-}
-
-.trigger:focus-visible {
-  outline: 2px solid var(--indigo-w);
-  outline-offset: 4px;
-}
-
-.num,
-.tag {
-  font-family: var(--font-mono-stack);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted-w);
-}
-
-.tag {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.word {
-  font-size: clamp(44px, 9vw, 150px);
-  transition: color 0.4s var(--ease-inertia);
-}
-
-.trigger:hover .word,
-.row[data-open] .word {
-  color: var(--indigo-w);
-}
-
-/* ——— Panel desplegable: 0fr → 1fr, sin medir alturas ——— */
-.panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.8s var(--ease-inertia);
-}
-
-.row[data-open] > .panel {
-  grid-template-rows: 1fr;
-}
-
-.panelInner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.panelBody {
-  padding: 12px 0 clamp(36px, 7vh, 72px) 3.5rem;
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.4s,
-    transform 0.8s var(--ease-inertia);
-}
-
-.row[data-open] .panelBody {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.15s;
-}
-
-.title {
-  font-size: clamp(26px, 2.8vw, 42px);
-  line-height: 1.05;
-  margin-bottom: 18px;
-}
-
-.copy {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  max-width: 46ch;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.copy .title {
-  margin-bottom: 6px;
-}
-
-/* Equipo: texto + retratos */
-.team {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--gutter);
-  align-items: start;
-}
-
-.strip img,
-.members img {
-  width: 100%;
-  object-fit: cover;
-  background: var(--rule-w);
-}
-
-/* Experiencias: una tira que se desliza, no una grilla */
-.strip {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 10px;
-  scrollbar-width: thin;
-}
-
-/* El ancho va en `width` (no en flex-basis): con width: 100% el min-width automático lo estira. */
-.strip img {
-  flex: none;
-  width: clamp(180px, 22vw, 320px);
-  aspect-ratio: 4 / 5;
-  scroll-snap-align: start;
-}
-
-.strip:focus-visible {
-  outline: 2px solid var(--indigo-w);
-  outline-offset: 4px;
-}
-
-/* Equipo */
-.members {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.members img {
-  aspect-ratio: 3 / 4;
-}
-
-.members span {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--font-mono-stack);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* ——— Contacto ——— */
-.contact {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 28px;
-  padding-top: clamp(80px, 16vh, 180px);
-}
-
+/* ——— Contacto: WhatsApp y Mail como dos gestos grandes ——— */
 .question {
   font-size: clamp(36px, 5.4vw, 84px);
   line-height: 1;
@@ -479,16 +456,35 @@
 }
 
 .channels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
+  display: grid;
+  border-top: 1px solid var(--rule-w);
+}
+
+.channels a {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule-w);
   font-family: var(--font-mono-stack);
   font-size: 13px;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.channels a :global(.display) {
+  font-size: clamp(36px, 4.6vw, 76px);
+  letter-spacing: 0;
 }
 
 .channels a:hover {
+  color: var(--indigo-w);
+}
+
+.icon {
+  width: clamp(32px, 3.4vw, 52px);
+  height: auto;
   color: var(--indigo-w);
 }
 
@@ -499,6 +495,7 @@
   bottom: var(--gutter);
   z-index: 20;
   display: flex;
+  align-items: center;
   gap: 10px;
   padding: 10px 14px;
   border-radius: 999px;
@@ -540,6 +537,17 @@
 
 .dock[data-on] .dockNote::before {
   background: #3ddc84;
+}
+
+.dockLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dockIcon {
+  width: 15px;
+  height: 15px;
 }
 
 .dock a:hover {
@@ -588,29 +596,27 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
+
+  .teamGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 699px) {
-  .nav {
-    flex-direction: column;
-    gap: 8px;
+  /* En el teléfono la barra fija lleva sólo el menú del brief. */
+  .nav > span:first-child {
+    display: none;
   }
 
-  .trigger {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
+  .menu {
+    gap: 6px 14px;
   }
 
-  .tag {
-    grid-column: 2;
-    padding-bottom: 4px;
+  .wordmark {
+    font-size: 28vw;
   }
 
-  .panelBody {
-    padding-left: 0;
-  }
-
-  .columns,
-  .team {
+  .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -627,18 +633,39 @@
     border-top: 1px solid var(--rule-w);
   }
 
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 38vw;
+  }
+
+  /* En dos columnas: una ancha, dos chicas, y así. */
+  .grid li:nth-child(n) {
+    grid-area: auto;
+  }
+  .grid li:nth-child(3n + 1),
+  .grid li:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
+  .channels a {
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+  }
+
+  .channels a > span:last-child {
+    grid-column: 2;
+  }
+
   .dockNote {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .row,
-  .word,
-  .panel,
-  .panelBody,
   .monitor img,
-  .media li {
+  .media li,
+  .grid img,
+  .menu a {
     transition: none;
   }
 

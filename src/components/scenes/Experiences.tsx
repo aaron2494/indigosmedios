@@ -8,10 +8,14 @@ import { experiencias, liveStatus } from "@/content/indigo";
 import { Media } from "@/components/ui/Media";
 import s from "./Experiences.module.css";
 
+const frames = experiencias.frames.filter((f) => f.size !== "final");
+const last = experiencias.frames.find((f) => f.size === "final")!;
+
 /**
- * ACTO 3 — Montaje. Sólo imágenes, en horizontal: se recorre escala y volumen.
- * La última imagen crece hasta ocupar todo y se convierte en el fondo de Servicios:
- * la transición ES el contenido.
+ * ACTO 3 — Marcas que confían en Indigo. Sólo fotos, en una grilla de impacto
+ * que se arma con el scroll.
+ * La última foto es una "ventana": ocupa la pantalla entera recortada a su celda;
+ * al abrir el recorte queda idéntica al fondo de Servicios. La transición ES el contenido.
  */
 export function Experiences() {
   const root = useRef<HTMLElement>(null);
@@ -21,58 +25,59 @@ export function Experiences() {
   useGSAP(
     () => {
       const q = gsap.utils.selector(root);
-      const track = q(`.${s.track}`)[0] as HTMLElement;
-      const final = q(`.${s.final}`)[0] as HTMLElement;
+      const stage = q(`.${s.stage}`)[0] as HTMLElement;
+      const slot = q(`.${s.slot}`)[0] as HTMLElement;
+      const win = q(`.${s.window}`)[0] as HTMLElement;
       const mm = gsap.matchMedia();
 
       mm.add(media.motion, () => {
-        const travel = () => final.offsetLeft + final.offsetWidth / 2 - innerWidth / 2;
-        // El marco final tiene la proporción del viewport: escalarlo lo deja idéntico
-        // al fondo de Servicios (mismo encuadre de object-fit: cover).
-        const cover = () => Math.max(innerWidth / final.offsetWidth, innerHeight / final.offsetHeight) + 0.002;
-        const centerY = () => innerHeight / 2 - (track.offsetTop + final.offsetTop + final.offsetHeight / 2);
+        // El recorte de la ventana = el lugar de su celda en la grilla (en px del escenario).
+        const box = () => {
+          const st = stage.getBoundingClientRect();
+          const r = slot.getBoundingClientRect();
+          return { t: r.top - st.top, r: st.right - r.right, b: st.bottom - r.bottom, l: r.left - st.left, h: r.height };
+        };
+        const inset = (t: number, r: number, b: number, l: number) => `inset(${t}px ${r}px ${b}px ${l}px)`;
+        const closed = () => {
+          const b = box();
+          return inset(b.t + b.h, b.r, b.b, b.l);
+        };
+        const cell = () => {
+          const b = box();
+          return inset(b.t, b.r, b.b, b.l);
+        };
 
-        // Pre-roll: mientras la sección sube, las fotos ya vienen corriendo.
-        // Las experiencias "arrancan" antes de que la escena se fije.
-        // Usa xPercent (no x): así no compite con el timeline fijado al volver para arriba.
-        gsap.fromTo(
-          track,
-          { xPercent: () => ((innerWidth * 0.3) / track.offsetWidth) * 100 },
-          {
-            xPercent: 0,
-            ease: ease.linear,
-            immediateRender: true,
-            scrollTrigger: { trigger: root.current, start: "top bottom", end: "top top", scrub: true, invalidateOnRefresh: true },
-          },
-        );
+        const cells = q(`.${s.cell}`);
+        const step = 0.45;
+        const built = step * (cells.length + 1) + 0.4;
 
-        const move = 6;
         const tl = gsap.timeline({
           defaults: { ease: ease.linear },
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: () => `+=${travel() + innerHeight * 1.3}`,
-            pin: q(`.${s.stage}`)[0],
+            end: () => `+=${innerHeight * 2.8}`,
+            pin: stage,
             scrub: 1,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = Math.min(1, (self.progress * tl.duration()) / move);
-              const n = Math.min(total, Math.floor(p * total) + 1);
+            onUpdate: () => {
+              const n = Math.min(total, Math.max(1, Math.floor(tl.time() / step) + 1));
               if (counter.current) counter.current.textContent = String(n).padStart(2, "0");
             },
           },
         });
 
-        tl.to(track, { x: () => -travel(), duration: move }, 0)
-          // Parallax interno: el encuadre viaja más lento que el marco.
-          .fromTo(q(`.${s.frame} img`), { xPercent: -7 }, { xPercent: 7, duration: move }, 0)
-          .to(q(`.${s.header}`), { autoAlpha: 0, duration: 0.5 }, move - 0.9)
-          // Primero se van las otras fotos (en secuencia, sin superponerse)…
-          .to(q(`.${s.frame}:not(.${s.final})`), { autoAlpha: 0, y: -40, duration: 0.5, stagger: 0.04, ease: ease.soft }, move - 0.7)
-          // …y recién después la última ocupa la pantalla.
-          .to(final, { scale: cover, y: centerY, duration: 1.4, ease: ease.cine }, move + 0.1)
-          .to(final.querySelector("img"), { xPercent: 0, scale: 1, duration: 1.4, ease: ease.cine }, move + 0.1)
+        // La grilla se arma foto por foto, cada una entrando desde abajo de su marco.
+        cells.forEach((el, i) => {
+          tl.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: ease.cine }, i * step);
+        });
+        tl.fromTo(win, { clipPath: closed }, { clipPath: cell, duration: 0.6, ease: ease.cine }, cells.length * step)
+          // Parallax interno: el encuadre se mueve más lento que el marco.
+          .fromTo(q(`.${s.cell} img`), { yPercent: -6 }, { yPercent: 6, duration: built }, 0)
+          // El pase: se van las otras fotos y la ventana se abre a pantalla completa.
+          .to(q(`.${s.header}`), { autoAlpha: 0, duration: 0.5 }, built)
+          .to(cells, { autoAlpha: 0, y: -30, duration: 0.5, stagger: 0.04, ease: ease.soft }, built)
+          .to(win, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.4, ease: ease.cine }, built + 0.4)
           .to({}, { duration: 0.3 });
       });
 
@@ -93,16 +98,20 @@ export function Experiences() {
           </p>
         </header>
 
-        <div className={s.track} data-cursor="Scroll →">
-          {experiencias.frames.map((f) => (
-            <Media
-              key={f.src}
-              src={f.src}
-              alt={f.alt}
-              tone={f.size === "final" ? "raw" : "duo"}
-              className={`${s.frame} ${s[f.size]}`}
-            />
+        <ul className={s.grid}>
+          {frames.map((f) => (
+            <li key={f.src}>
+              <Media src={f.src} alt={f.alt} className={s.cell} />
+            </li>
           ))}
+          {/* El lugar de la última foto; con motion la muestra la ventana. */}
+          <li className={s.slot}>
+            <Media src={last.src} alt={last.alt} tone="raw" className={s.slotMedia} />
+          </li>
+        </ul>
+
+        <div className={s.window} aria-hidden>
+          <Media src={last.src} alt="" tone="raw" className={s.windowMedia} eager />
         </div>
       </div>
     </section>

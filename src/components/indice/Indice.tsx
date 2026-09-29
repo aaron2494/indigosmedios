@@ -4,25 +4,23 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, media } from "@/animation/gsap";
 import { useAirTime, type AirTime } from "@/hooks/useAirTime";
-import { contact, daypartAt, entries, inOffice, intro, services, watch, type Entry } from "@/content/indice";
+import { MailIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { contact, daypartAt, gallery, inOffice, intro, nav, services, team, watch } from "@/content/indice";
 import s from "./Indice.module.css";
 
-/** Todo lo que puede mostrar la imagen que sigue al cursor: servicios y filas. */
-const previews = [
-  ...services.columns.flatMap((c) => c.items.map((it) => ({ id: it.n, src: it.preview }))),
-  ...entries.map((e) => ({ id: e.id, src: e.preview })),
-];
+/** Lo que puede mostrar la imagen que sigue al cursor: un servicio. */
+const previews = services.columns.flatMap((c) => c.items.map((it) => ({ id: it.n, src: it.preview })));
 
 /**
  * DEMO 3 — Al aire.
- * Las agencias muestran lo que hicieron; esta muestra lo que le está pasando
- * a tu campaña ahora: a esta hora, dónde está tu audiencia y en qué medios.
- * Debajo, qué hacemos: una lista, una interacción (tocar despliega).
+ * La estructura del brief (Home · Indigo · Experiencias · Servicios · Contacto) con un
+ * diferencial en la Home: lo que le está pasando a tu campaña ahora — a esta hora,
+ * dónde está tu audiencia y en qué medios.
  */
 export function Indice() {
-  const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [follow, setFollow] = useState(false);
+  const [active, setActive] = useState<string>(nav[0].id);
   const [heroInView, setHeroInView] = useState(true);
   const followerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -35,11 +33,21 @@ export function Indice() {
     return () => io.disconnect();
   }, []);
 
+  // Navegación dinámica: marca la sección que cruza el medio de la pantalla.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (items) => items.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    nav.forEach((c) => {
+      const el = document.getElementById(c.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     setFollow(matchMedia("(pointer: fine)").matches && matchMedia(media.motion).matches);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
@@ -60,40 +68,99 @@ export function Indice() {
     return () => window.removeEventListener("pointermove", move);
   }, [follow]);
 
-  // Sin motion no hay transición que esperar: se acomoda al toque.
-  useEffect(() => {
-    if (open && !matchMedia(media.motion).matches) reveal(open, "auto");
-  }, [open]);
-
-  const preview = hover && hover !== open ? hover : null;
   const office = time ? inOffice(time.weekday, time.minutes) : false;
 
   return (
     <div className={s.page}>
       <header className={s.nav}>
-        <Link href="/" className={`display ${s.wordmark}`}>
-          Indigo
-        </Link>
-        <span>
-          <span className={s.dim}>
-            Demo 3 — Al aire · <Link href="/">Demo 1</Link> · <Link href="/campana">Demo 2</Link> ·
-          </span>{" "}
-          <a href="#contacto">Contacto</a>
+        <span className={s.dim}>
+          Demo 3 — Al aire · <Link href="/">Demo 1</Link> · <Link href="/campana">Demo 2</Link>
         </span>
+        <nav aria-label="Secciones">
+          <ul className={s.menu}>
+            {nav.map((c) => (
+              <li key={c.id}>
+                <a href={`#${c.id}`} aria-current={active === c.id ? "true" : undefined}>
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
-      <section ref={heroRef} className={s.hero}>
+      {/* ——— Home ——— */}
+      <section id="home" ref={heroRef} className={s.hero}>
         <div className={s.intro}>
           <p className={s.kicker}>
             {intro.kicker} <span className={s.dim}>· {intro.city} · {intro.years}</span>
           </p>
-          <h1 className={`serif ${s.headline}`}>{intro.headline}</h1>
+          <h1 className={s.brand}>
+            <span className={`display ${s.wordmark}`}>Indigo</span>
+            <span className={`serif ${s.headline}`}>{intro.headline}</span>
+          </h1>
+          <p className={`display ${s.pillars}`}>
+            {intro.pillars.map((p) => (
+              <span key={p}>{p}</span>
+            ))}
+          </p>
           <p className={s.caption}>{intro.statement}</p>
         </div>
         <OnAir time={time} />
       </section>
 
-      <section id="servicios" className={s.services} aria-labelledby="servicios-title">
+      {/* ——— Indigo ——— */}
+      <section id="indigo" className={s.section} aria-labelledby="indigo-title">
+        <p className={s.label}>Indigo</p>
+        <h2 id="indigo-title" className={`display ${s.bigTitle}`}>
+          {team.title.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </h2>
+        <div className={s.teamGrid}>
+          <div className={s.teamCopy}>
+            <p className={`serif ${s.philosophy}`}>{team.philosophy}</p>
+            <p>{team.noFormula}</p>
+            <ul className={`display ${s.verbs}`}>
+              {team.verbs.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+            {team.closing.map((c) => (
+              <p key={c} className={s.dim}>
+                {c}
+              </p>
+            ))}
+          </div>
+          <ul className={s.members}>
+            {team.members.map((m) => (
+              <li key={m.name}>
+                <img src={m.src} alt={m.name} loading="lazy" />
+                <span>{m.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ——— Experiencias: sólo fotos ——— */}
+      <section id="experiencias" className={s.section} aria-labelledby="experiencias-title">
+        <p className={s.label}>Experiencias</p>
+        <h2 id="experiencias-title" className={`serif ${s.galleryTitle}`}>
+          {gallery.title}
+        </h2>
+        <ul className={s.grid}>
+          {gallery.frames.map((f) => (
+            <li key={f.src} data-size={f.size}>
+              <img src={f.src} alt={f.alt} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ——— Servicios: las dos columnas del brief ——— */}
+      <section id="servicios" className={s.section} aria-labelledby="servicios-title">
+        <p className={s.label}>Servicios</p>
         <h2 id="servicios-title" className={s.servicesTitle}>
           <span className="display">
             {services.lead} <s>{services.struck}</s>
@@ -131,70 +198,36 @@ export function Indice() {
         </div>
       </section>
 
-      <ol className={s.list} data-has-open={open ? "" : undefined} start={5}>
-        {entries.map((entry, i) => {
-          const isOpen = open === entry.id;
-          return (
-            <li key={entry.id} id={`row-${entry.id}`} className={s.row} data-open={isOpen ? "" : undefined}>
-              <h2>
-                <button
-                  type="button"
-                  id={`t-${entry.id}`}
-                  className={s.trigger}
-                  aria-expanded={isOpen}
-                  aria-controls={`p-${entry.id}`}
-                  data-cursor={isOpen ? "Cerrar" : "Abrir"}
-                  onClick={() => setOpen((o) => (o === entry.id ? null : entry.id))}
-                  onPointerEnter={() => setHover(entry.id)}
-                  onPointerLeave={() => setHover((h) => (h === entry.id ? null : h))}
-                >
-                  <span className={s.num}>{String(i + 5).padStart(2, "0")}</span>
-                  <span className={`display ${s.word}`}>{entry.word}</span>
-                  <span className={s.tag}>{entry.tag}</span>
-                </button>
-              </h2>
-              <div
-                id={`p-${entry.id}`}
-                role="region"
-                aria-labelledby={`t-${entry.id}`}
-                className={s.panel}
-                inert={!isOpen}
-                onTransitionEnd={(e) => {
-                  if (isOpen && e.target === e.currentTarget) reveal(entry.id, "smooth");
-                }}
-              >
-                <div className={s.panelInner}>
-                  <div className={s.panelBody}>
-                    <Panel entry={entry} />
-                  </div>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
+      {/* ——— Contacto ——— */}
       <footer id="contacto" className={s.contact}>
+        <p className={s.label}>Contacto</p>
         <p className={`serif ${s.question}`}>{contact.question}</p>
         <div className={s.channels}>
-          <a href={contact.whatsapp.href} target="_blank" rel="noreferrer">
-            {contact.whatsapp.label} <span className={s.dim}>{contact.whatsapp.display}</span>
+          <a href={contact.whatsapp.href} target="_blank" rel="noreferrer" data-cursor="Escribir">
+            <WhatsAppIcon className={s.icon} />
+            <span className="display">{contact.whatsapp.label}</span>
+            <span className={s.dim}>{contact.whatsapp.display}</span>
           </a>
-          <a href={contact.mail.href}>
-            {contact.mail.label} <span className={s.dim}>{contact.mail.display}</span>
+          <a href={contact.mail.href} data-cursor="Escribir">
+            <MailIcon className={s.icon} />
+            <span className="display">{contact.mail.label}</span>
+            <span className={s.dim}>{contact.mail.display}</span>
           </a>
-          <span className={s.dim}>{contact.city}</span>
         </div>
+        <p className={s.dim}>
+          {contact.city} · Demo 3 — Al aire · <Link href="/">Demo 1</Link> · <Link href="/campana">Demo 2</Link>
+        </p>
       </footer>
 
       <nav
         className={s.dock}
-        aria-label="Contacto"
+        aria-label="Contacto rápido"
         data-on={office ? "" : undefined}
         data-hidden={heroInView ? "" : undefined}
       >
         {time && <span className={s.dockNote}>{office ? contact.reply.now : contact.reply.later}</span>}
-        <a href={contact.whatsapp.href} target="_blank" rel="noreferrer">
+        <a href={contact.whatsapp.href} target="_blank" rel="noreferrer" className={s.dockLink}>
+          <WhatsAppIcon className={s.dockIcon} />
           {contact.whatsapp.label}
         </a>
         <span aria-hidden>·</span>
@@ -202,9 +235,9 @@ export function Indice() {
       </nav>
 
       {follow && (
-        <div ref={followerRef} className={s.follower} data-on={preview ? "" : undefined} aria-hidden>
+        <div ref={followerRef} className={s.follower} data-on={hover ? "" : undefined} aria-hidden>
           {previews.map((p) => (
-            <img key={p.id} src={p.src} alt="" data-active={preview === p.id ? "" : undefined} />
+            <img key={p.id} src={p.src} alt="" data-active={hover === p.id ? "" : undefined} />
           ))}
         </div>
       )}
@@ -237,9 +270,7 @@ function OnAir({ time }: { time: AirTime | null }) {
         <span>
           <span className={`${s.dot} ${s.pulse}`} aria-hidden /> Tu campaña, ahora
         </span>
-        <span className={s.digits}>
-          {part ? `${part.label} · ${time!.label}` : " "}
-        </span>
+        <span className={s.digits}>{part ? `${part.label} · ${time!.label}` : " "}</span>
       </div>
       <div className={s.monitor}>
         {part?.media.map((m, k) => (
@@ -268,51 +299,4 @@ function OnAir({ time }: { time: AirTime | null }) {
       <p className={s.watch}>{watch}</p>
     </aside>
   );
-}
-
-/** Si la fila recién abierta quedó fuera de lugar, la sube hasta arriba. */
-function reveal(id: string, behavior: ScrollBehavior) {
-  const row = document.getElementById(`row-${id}`);
-  if (!row) return;
-  const top = row.getBoundingClientRect().top;
-  if (top < 0 || top > innerHeight * 0.35) scrollTo({ top: scrollY + top - 16, behavior });
-}
-
-function Panel({ entry }: { entry: Entry }) {
-  switch (entry.kind) {
-    case "experiencias":
-      return (
-        <>
-          <h3 className={`serif ${s.title}`}>{entry.title}</h3>
-          <div className={s.strip} tabIndex={0} aria-label="Campañas">
-            {entry.frames.map((f) => (
-              <img key={f.src} src={f.src} alt={f.alt} loading="lazy" />
-            ))}
-          </div>
-        </>
-      );
-    case "equipo":
-      return (
-        <div className={s.team}>
-          <div className={s.copy}>
-            <h3 className={`serif ${s.title}`}>{entry.title}</h3>
-            <p>{entry.philosophy}</p>
-            <p>{entry.noFormula}</p>
-            {entry.closing.map((c) => (
-              <p key={c} className={s.dim}>
-                {c}
-              </p>
-            ))}
-          </div>
-          <ul className={s.members}>
-            {entry.members.map((m) => (
-              <li key={m.name}>
-                <img src={m.src} alt={m.name} loading="lazy" />
-                <span>{m.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      );
-  }
 }

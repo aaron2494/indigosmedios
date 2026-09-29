@@ -199,6 +199,100 @@
   color: var(--on-indigo);
 }
 
+/* ——— Servicios: las dos columnas del brief ——— */
+.services {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(28px, 5vh, 56px);
+  padding-bottom: clamp(56px, 10vh, 120px);
+}
+
+.servicesTitle {
+  font-weight: inherit;
+  font-size: clamp(36px, 5.2vw, 88px);
+  line-height: 0.95;
+}
+
+.servicesTitle s {
+  text-decoration-thickness: 0.06em;
+  color: var(--muted-w);
+}
+
+.servicesTitle :global(.serif) {
+  font-size: 0.62em;
+  color: var(--indigo-w);
+}
+
+/* La línea del medio separa lo que pasa antes de salir al aire de lo que pasa durante. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--rule-w);
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: clamp(24px, 4vh, 40px);
+  padding-top: 20px;
+}
+
+.column + .column {
+  padding-left: var(--gutter);
+  border-left: 1px solid var(--rule-w);
+}
+
+.column:first-child {
+  padding-right: var(--gutter);
+}
+
+.colHead {
+  display: grid;
+  gap: 8px;
+}
+
+.colLabel {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-w);
+}
+
+.colTitle {
+  font-size: clamp(28px, 3vw, 50px);
+  color: var(--indigo-w);
+}
+
+.service {
+  display: grid;
+  gap: 8px;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.serviceWord {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(36px, 4.2vw, 72px);
+}
+
+.serviceWord .dot {
+  align-self: center;
+}
+
+.serviceTitle {
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.1;
+}
+
+.service > p:not(.serviceWord) {
+  color: color-mix(in oklab, var(--ink-w) 80%, transparent);
+}
+
 /* ——— Lista ——— */
 .list {
   position: relative;
@@ -310,8 +404,7 @@
   margin-bottom: 6px;
 }
 
-/* Servicio: texto + dos imágenes */
-.service,
+/* Equipo: texto + retratos */
 .team {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -319,26 +412,11 @@
   align-items: start;
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 12px;
-  align-items: end;
-}
-
-.pair img,
 .strip img,
 .members img {
   width: 100%;
   object-fit: cover;
   background: var(--rule-w);
-}
-
-.pair img[data-shape="tall"] {
-  aspect-ratio: 4 / 5;
-}
-.pair img[data-shape="wide"] {
-  aspect-ratio: 7 / 5;
 }
 
 /* Experiencias: una tira que se desliza, no una grilla */
@@ -531,9 +609,22 @@
     padding-left: 0;
   }
 
-  .service,
+  .columns,
   .team {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Apiladas, la línea del medio pasa a separar "antes" de "durante". */
+  .column:first-child {
+    padding-right: 0;
+    padding-bottom: 40px;
+  }
+
+  .column + .column {
+    padding-left: 0;
+    padding-top: 40px;
+    border-left: 0;
+    border-top: 1px solid var(--rule-w);
   }
 
   .dockNote {

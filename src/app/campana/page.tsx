@@ -3,6 +3,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Thread } from "@/components/campaign/navigation/Thread";
 import { Brief } from "@/components/campaign/stages/Brief";
 import { Marca } from "@/components/campaign/stages/Marca";
+import { Plan } from "@/components/campaign/stages/Plan";
 import { Estrategia } from "@/components/campaign/stages/Estrategia";
 import { Negociacion } from "@/components/campaign/stages/Negociacion";
 import { AlAire } from "@/components/campaign/stages/AlAire";
@@ -23,6 +24,7 @@ export default function CampaignPage() {
       <main>
         <Brief />
         <Marca />
+        <Plan />
         <Estrategia />
         <Negociacion />
         <AlAire />

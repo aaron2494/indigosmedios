@@ -66,6 +66,24 @@ export const marca = {
   ],
 };
 
+/**
+ * El plan de trabajo: los cuatro servicios en las dos columnas del brief
+ * (antes / durante). Las etapas que siguen lo ejecutan uno por uno.
+ */
+export const plan = {
+  label: "Plan de trabajo · Campaña 001",
+  day: "Día 007",
+  lead: servicios.intro.lead,
+  struck: servicios.intro.struck,
+  answer: servicios.intro.answer,
+  columns: servicios.moments.map((m) => ({
+    ...m,
+    items: servicios.items
+      .map((item, i) => ({ ...item, n: String(i + 1).padStart(2, "0") }))
+      .filter((item) => item.moment === m.id),
+  })),
+};
+
 const media = ["TV", "Radio", "Vía pública", "Streaming", "Pantallas", "Programación", "Activación"];
 
 export const estrategia = {

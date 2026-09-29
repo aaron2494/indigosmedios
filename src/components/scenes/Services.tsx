@@ -9,11 +9,17 @@ import s from "./Services.module.css";
 
 const handoff = experiencias.frames[experiencias.frames.length - 1];
 
+/** Las dos columnas del brief, cada una con sus servicios. */
+const columns = servicios.moments.map((m) => ({
+  ...m,
+  items: servicios.items.map((item, i) => ({ ...item, n: i + 1 })).filter((item) => item.moment === m.id),
+}));
+
 /**
  * ACTO 4 — No vendemos espacios.
  * 1) La imagen que heredamos de Experiencias sostiene la frase; "espacios" se tacha.
- * 2) Una palabra gigante queda fija mientras las campañas pasan por delante y por detrás.
- *    A mitad de camino la campaña sale AL AIRE: cambia el momento y cambia el estado.
+ * 2) Un tablero de dos columnas: primero se completa lo que pasa ANTES de salir al aire;
+ *    la línea del medio se vuelve el corte AL AIRE; después se completa lo que pasa DURANTE.
  */
 export function Services() {
   const root = useRef<HTMLElement>(null);
@@ -22,7 +28,12 @@ export function Services() {
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
-      const n = servicios.items.length;
+      const status = (during: boolean) =>
+        setScene({
+          chapter: "servicios",
+          status: during ? liveStatus.servicesDuring : liveStatus.servicesBefore,
+          onAir: during,
+        });
 
       mm.add(media.motion, () => {
         // — Relevo desde Experiencias. Esta sección sube por encima de la foto final
@@ -46,7 +57,7 @@ export function Services() {
             end: "+=220%",
             pin: true,
             scrub: 1,
-            onUpdate: () => setScene({ chapter: "servicios", status: liveStatus.servicesBefore, onAir: false }),
+            onUpdate: () => status(false),
           },
         });
 
@@ -59,65 +70,68 @@ export function Services() {
           .to(q(`.${s.bg} img`), { clipPath: "inset(18% 32% 18% 32%)", duration: 1.2, ease: ease.cine }, 2.9)
           .to(q(`.${s.bg} img`), { opacity: 0, duration: 0.6 }, 3.7)
           .to({}, { duration: 0.4 });
+      });
 
-        // — Parte 2: la palabra fija.
-        const words = q(`.${s.wordInner}`)[0];
-        const copies = q(`.${s.copy}`);
-        const counter = q("[data-step-num]")[0];
-        const step = 2;
+      // — Parte 2 (desktop): el tablero fijo se completa columna por columna.
+      mm.add(media.desktop, () => {
+        const heads = q(`.${s.colHead}`);
+        const services = q(`.${s.service}`);
+        const cut = 2.4;
 
         const tl = gsap.timeline({
           defaults: { ease: ease.linear },
           scrollTrigger: {
-            trigger: q(`.${s.fixed}`)[0],
+            trigger: q(`.${s.board}`)[0],
             start: "top top",
-            end: `+=${n * 130}%`,
+            end: `+=${services.length * 110}%`,
             pin: true,
             scrub: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const current = Math.min(n - 1, Math.floor((self.progress * tl.duration() + 0.25) / step));
-              
-              const during = servicios.items[current].moment === "durante";
-              setScene({
-                chapter: "servicios",
-                status: during ? liveStatus.servicesDuring : liveStatus.servicesBefore,
-                onAir: during,
-              });
-            },
+            onUpdate: (self) => status(self.progress * tl.duration() >= cut),
           },
         });
 
-        servicios.items.forEach((item, i) => {
-          const at = i * step;
-          if (i > 0) {
-            tl.to(words, { yPercent: (-100 / n) * i, duration: 0.5, ease: ease.cine }, at).to(
-              copies[i - 1],
-              { autoAlpha: 0, y: -30, duration: 0.35 },
-              at,
-            );
-          }
-          tl.fromTo(copies[i], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, at + 0.25);
+        const reveal = (el: Element, at: number) =>
+          tl
+            .fromTo(el.querySelector(`.${s.thumb}`), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.6, ease: ease.cine }, at)
+            .fromTo(el.querySelector(`.${s.word} > span`), { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: ease.soft }, at + 0.1)
+            .fromTo(el.querySelector(`.${s.text}`), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, at + 0.3);
 
-          // Las campañas atraviesan la escena a distinta velocidad: capas, no plano.
-          // Arrancan debajo del viewport (top: 100%) y salen por arriba.
-          const [back, front] = q(`.${s.pass}[data-step="${i}"]`) as HTMLElement[];
-          const across = (el: HTMLElement) => () => -(innerHeight + el.offsetHeight);
-          tl.fromTo(back, { y: 0 }, { y: across(back), duration: step * 1.3 }, Math.max(0, at - 0.4)).fromTo(
-            front,
-            { y: 0 },
-            { y: across(front), duration: step * 0.95 },
-            Math.max(0, at + 0.1),
-          );
+        tl.fromTo(heads[0], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: ease.soft }, 0);
+        reveal(services[0], 0.3);
+        reveal(services[1], 1.3);
 
-          // El corte al aire.
-          if (item.moment === "durante" && servicios.items[i - 1]?.moment === "antes") {
-            tl.to(q(`.${s.momentInner}`), { yPercent: -50, duration: 0.5, ease: ease.cine }, at)
-              .fromTo(q(`.${s.flash}`), { opacity: 0 }, { opacity: 1, duration: 0.08, yoyo: true, repeat: 1 }, at)
-              .fromTo(q(`.${s.onAir}`), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.3 }, at + 0.1);
-          }
-        });
+        // El corte al aire: la línea del medio se enciende y lo "antes" queda atrás.
+        tl.fromTo(q(`.${s.flash}`), { opacity: 0 }, { opacity: 1, duration: 0.08, yoyo: true, repeat: 1 }, cut)
+          .fromTo(q(`.${s.rule}`), { scaleY: 0.35, backgroundColor: "rgba(238,232,220,0.2)" }, { scaleY: 1, backgroundColor: "#ff4d2e", duration: 0.4, ease: ease.cine }, cut)
+          .fromTo(q(`.${s.onAir}`), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.3 }, cut + 0.1)
+          .to(q(`.${s.column}[data-col="0"]`), { opacity: 0.4, duration: 0.5 }, cut + 0.1)
+          .fromTo(heads[1], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: ease.soft }, cut + 0.4);
+        reveal(services[2], cut + 0.7);
+        reveal(services[3], cut + 1.7);
         tl.to({}, { duration: 0.8 });
+      });
+
+      // — Parte 2 (mobile): las columnas se apilan; cada pieza entra al llegar.
+      mm.add(media.mobile, () => {
+        q(`.${s.colHead}, .${s.service}`).forEach((el) =>
+          gsap.fromTo(
+            el,
+            { autoAlpha: 0, y: 30 },
+            { autoAlpha: 1, y: 0, duration: 0.8, ease: ease.soft, scrollTrigger: { trigger: el, start: "top 85%" } },
+          ),
+        );
+        // Pasar la línea del medio = la campaña sale al aire.
+        const onAir = q(`.${s.onAir}`)[0];
+        gsap.set(onAir, { autoAlpha: 0 });
+        ScrollTrigger.create({
+          trigger: q(`.${s.divider}`)[0],
+          start: "top 60%",
+          end: "max",
+          onToggle: (self) => {
+            status(self.isActive);
+            gsap.to(onAir, { autoAlpha: self.isActive ? 1 : 0, duration: 0.4 });
+          },
+        });
       });
 
       requestRefresh();
@@ -156,51 +170,45 @@ export function Services() {
         </h2>
       </div>
 
-      {/* Parte 2 */}
-      <div className={s.fixed}>
-        <div className={`eyebrow ${s.moment}`}>
-          <span className={s.momentInner}>
-            {servicios.moments.map((m) => (
-              <span key={m.id}>{m.label}</span>
+      {/* Parte 2: dos columnas, antes y durante */}
+      <div className={s.board}>
+        {columns.map((col, c) => (
+          <div key={col.id} className={s.column} data-col={c}>
+            <header className={s.colHead}>
+              <span className="eyebrow">
+                Columna {c + 1} · {col.label}
+              </span>
+              <h3 className={`display ${s.colTitle}`}>{col.title}</h3>
+            </header>
+            {col.items.map((item) => (
+              <article key={item.word} className={s.service}>
+                <figure className={s.thumb}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.images[0]} alt="" loading="lazy" decoding="async" />
+                </figure>
+                <div>
+                  <p className={`display ${s.word}`}>
+                    <span>
+                      <span className={s.num}>{String(item.n).padStart(2, "0")}</span> {item.word}
+                    </span>
+                  </p>
+                  <div className={s.text}>
+                    <h4 className={`serif ${s.title}`}>{item.title}</h4>
+                    {item.body.map((b) => (
+                      <p key={b}>{b}</p>
+                    ))}
+                  </div>
+                </div>
+              </article>
             ))}
-          </span>
-        </div>
-
-        <span className={`eyebrow ${s.onAir}`}>
-          <i aria-hidden /> Al aire
-        </span>
-
-        {servicios.items.map((item, i) => (
-          <div key={item.word} aria-hidden>
-            <figure className={`${s.pass} ${s.back}`} data-step={i}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.images[0]} alt="" loading="lazy" decoding="async" />
-            </figure>
-            <figure className={`${s.pass} ${s.front}`} data-step={i}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.images[1]} alt="" loading="lazy" decoding="async" />
-            </figure>
           </div>
         ))}
 
-        <p className={`display ${s.word}`} aria-hidden>
-          <span className={s.wordInner}>
-            {servicios.items.map((item) => (
-              <span key={item.word}>{item.word}</span>
-            ))}
+        <div className={s.divider} aria-hidden>
+          <span className={s.rule} />
+          <span className={`eyebrow ${s.onAir}`}>
+            <i /> Al aire
           </span>
-        </p>
-
-        <div className={s.copies}>
-       
-          {servicios.items.map((item) => (
-            <article key={item.title} className={s.copy}>
-              <h3 className={`serif ${s.copyTitle}`}>{item.title}</h3>
-              {item.body.map((b) => (
-                <p key={b}>{b}</p>
-              ))}
-            </article>
-          ))}
         </div>
 
         <span className={s.flash} aria-hidden />

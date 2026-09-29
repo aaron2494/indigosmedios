@@ -79,9 +79,10 @@ export const experiencias = {
 
 export const servicios = {
   intro: { struck: "espacios.", lead: "No vendemos", answer: "Pensamos qué hacer con ellos." },
+  /** Las dos columnas del brief: lo que pasa antes de salir al aire y lo que pasa durante. */
   moments: [
-    { id: "antes", label: "Antes de que la campaña salga al aire" },
-    { id: "durante", label: "Durante y alrededor de la campaña" },
+    { id: "antes", label: "Antes de que la campaña salga al aire", title: "Estrategia y Negociación" },
+    { id: "durante", label: "Durante y alrededor de la campaña", title: "Ejecución y Visibilidad" },
   ],
   items: [
     {

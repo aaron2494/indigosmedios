@@ -14,9 +14,7 @@ export const intro = {
   city: contacto.city,
   years: `${home.years} ${home.yearsLabel}`,
   headline: home.headline,
-  lead: servicios.intro.lead,
-  struck: servicios.intro.struck,
-  answer: servicios.intro.answer,
+  statement: home.statement.join(" "),
 };
 
 /* ——— A qué hora, dónde está tu audiencia ——— */
@@ -50,10 +48,32 @@ export const inOffice = (weekday: number, minutes: number) => weekday <= 5 && mi
 
 export const watch = "La pauta no se queda sola: la seguimos de cerca.";
 
-/* ——— Qué hacemos ——— */
+/* ——— Servicios: las dos columnas del brief ——— */
+
+export const services = {
+  lead: servicios.intro.lead,
+  struck: servicios.intro.struck,
+  answer: servicios.intro.answer,
+  columns: servicios.moments.map((m) => ({
+    ...m,
+    items: servicios.items
+      .map((it, i) => ({
+        n: String(i + 1).padStart(2, "0"),
+        word: it.word,
+        title: it.title,
+        body: it.body,
+        preview: it.images[0],
+        moment: it.moment,
+        /** Lo que siempre está pasando: se marca con el punto en vivo. */
+        ongoing: it.word === "Seguimiento",
+      }))
+      .filter((it) => it.moment === m.id),
+  })),
+};
+
+/* ——— Experiencias y equipo: filas que se despliegan ——— */
 
 type Body =
-  | { kind: "servicio"; title: string; body: string[]; images: string[] }
   | { kind: "experiencias"; title: string; frames: { src: string; alt: string }[] }
   | {
       kind: "equipo";
@@ -69,31 +89,11 @@ export type Entry = Body & {
   word: string;
   /** Etiqueta chica a la derecha de la fila. */
   tag: string;
-  /** Lo que siempre está pasando: se marca con el punto en vivo. */
-  ongoing?: boolean;
   /** La imagen que sigue al cursor al pasar por la fila. */
   preview: string;
 };
 
-/** "Negociación" → "negociacion": ids y anclas sin tildes. */
-const slug = (word: string) => word.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
-const moment = (id: string) => (id === "antes" ? "Antes de salir al aire" : "Mientras corre la campaña");
-
 export const entries: Entry[] = [
-  ...servicios.items.map(
-    (it): Entry => ({
-      kind: "servicio",
-      id: slug(it.word),
-      word: it.word,
-      tag: moment(it.moment),
-      ongoing: it.word === "Seguimiento",
-      preview: it.images[0],
-      title: it.title,
-      body: it.body,
-      images: it.images,
-    }),
-  ),
   {
     kind: "experiencias",
     id: "experiencias",

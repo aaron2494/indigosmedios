@@ -63,43 +63,123 @@
   line-height: 1;
 }
 
-/* ——— Parte 2: la palabra fija ——— */
-.fixed {
+/* ——— Parte 2: el tablero de dos columnas ——— */
+/* A la derecha deja lugar al índice de capítulos; abajo, al estado vivo. */
+.board {
   position: relative;
-  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(var(--gutter) * 2 + 24px);
+  align-content: center;
+  min-height: 100svh;
+  padding: calc(var(--gutter) + 64px) calc(var(--gutter) + 140px) 64px var(--gutter);
+  background: var(--ink);
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 3.4vh, 40px);
+}
+
+.colHead {
+  display: grid;
+  gap: 10px;
+  padding-bottom: clamp(12px, 2vh, 20px);
+  border-bottom: 1px solid color-mix(in oklab, var(--paper) 22%, transparent);
+}
+
+.colHead :global(.eyebrow) {
+  color: var(--muted);
+}
+
+.colTitle {
+  font-size: clamp(30px, 3.2vw, 56px);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: clamp(64px, 6.5vw, 110px) minmax(0, 1fr);
+  gap: clamp(14px, 1.4vw, 24px);
+  align-items: start;
+}
+
+.thumb {
+  aspect-ratio: 4 / 5;
   overflow: hidden;
 }
 
-.moment {
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.word {
+  overflow: hidden;
+  font-size: clamp(34px, 3.9vw, 70px);
+  padding-top: 0.1em;
+}
+
+.word > span {
+  display: block;
+}
+
+.num {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  vertical-align: top;
+  color: var(--muted);
+}
+
+.text {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 48ch;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+.title {
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+/* La línea del medio: el momento en que la campaña sale al aire. */
+.divider {
   position: absolute;
-  top: calc(var(--gutter) + 56px);
-  left: var(--gutter);
-  height: 1.4em;
-  overflow: hidden;
-  z-index: 4;
+  top: calc(var(--gutter) + 64px);
+  bottom: 64px;
+  left: calc(var(--gutter) + (100% - var(--gutter) * 2 - 140px) / 2);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
 }
 
-.momentInner {
-  display: flex;
-  flex-direction: column;
-}
-
-.momentInner > span {
-  height: 1.4em;
-  line-height: 1.4em;
+.rule {
+  width: 1px;
+  height: 100%;
+  background: color-mix(in oklab, var(--paper) 20%, transparent);
+  transform-origin: top center;
 }
 
 .onAir {
   position: absolute;
-  top: calc(var(--gutter) + 50px);
-  right: calc(var(--gutter) + 150px);
+  top: 50%;
+  translate: 0 -50%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 10px 5px;
+  white-space: nowrap;
+  background: var(--ink);
   border: 1px solid var(--live);
   color: var(--live);
-  z-index: 4;
 }
 
 .onAir i {
@@ -114,110 +194,6 @@
   50% {
     opacity: 0.2;
   }
-}
-
-.pass {
-  position: absolute;
-  top: 100%;
-  overflow: hidden;
-}
-
-.pass img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.back {
-  left: 11vw;
-  width: 25vw;
-  aspect-ratio: 4 / 5;
-  z-index: 1;
-}
-
-.back img {
-  filter: grayscale(1) contrast(1.1) brightness(0.8);
-}
-
-.front {
-  right: 22vw;
-  width: 17vw;
-  aspect-ratio: 7 / 5;
-  z-index: 3;
-}
-
-/* Los pasos impares cruzan del otro lado: la escena no se repite. */
-.back[data-step="1"],
-.back[data-step="3"] {
-  left: auto;
-  right: 14vw;
-}
-.front[data-step="1"],
-.front[data-step="3"] {
-  right: auto;
-  left: 20vw;
-}
-
-.word {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 1em;
-  overflow: hidden;
-  font-size: 15vw;
-  line-height: 1em;
-  text-align: center;
-  color: var(--paper);
-  mix-blend-mode: difference;
-  z-index: 2;
-}
-
-.wordInner {
-  display: flex;
-  flex-direction: column;
-}
-
-.wordInner > span {
-  height: 1em;
-  padding-top: 0.1em;
-}
-
-.copies {
-  position: absolute;
-  right: calc(var(--gutter) + 140px);
-  bottom: 6vh;
-  width: min(30vw, 440px);
-  height: 36vh;
-  z-index: 4;
-}
-
-.step {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.copy {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: grid;
-
-  font-size: 15px;
-  line-height: 1.1;
-  color: color-mix(in oklab, var(--paper) 82%, transparent);
-}
-
-/* El título respira: una línea fina lo separa de la descripción. */
-.copyTitle {
-  font-size: clamp(26px, 2.2vw, 36px);
-  line-height: 1.05;
-  color: var(--paper);
-  padding-bottom: 18px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid color-mix(in oklab, var(--paper) 22%, transparent);
 }
 
 .flash {
@@ -238,21 +214,12 @@
     margin-top: -100svh;
     background: transparent;
   }
-  .fixed {
-    background: var(--ink);
-  }
   .bg {
     opacity: 0;
     visibility: hidden;
   }
-  .shade,
-  .onAir,
-  .copy {
-    opacity: 0;
-    visibility: hidden;
-  }
   .shade {
-    visibility: visible;
+    opacity: 0;
   }
   .lead :global(.line) > span,
   .answer :global(.line) > span {
@@ -263,6 +230,7 @@
   }
 }
 
+/* Mobile: las columnas se apilan y la línea del medio se vuelve horizontal. */
 @media (max-width: 899px) {
   .statement {
     right: var(--gutter);
@@ -273,49 +241,46 @@
   .answer {
     font-size: 9vw;
   }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 72px;
+    padding: 18vh var(--gutter) 14vh;
+  }
+
+  .column[data-col="1"] {
+    order: 3;
+  }
+
+  .divider {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: 1px;
+    justify-items: start;
+  }
+
+  .rule {
+    width: 100%;
+    height: 1px;
+    background: var(--live);
+  }
+
   .onAir {
-    right: var(--gutter);
-    top: calc(var(--gutter) + 88px);
+    left: 0;
   }
+
   .word {
-    font-size: 16.5vw;
-    top: 41%;
+    font-size: 11vw;
   }
-  .back {
-    left: 4vw;
-    width: 56vw;
-  }
-  .front {
-    right: 5vw;
-    width: 40vw;
-  }
-  .back[data-step="1"],
-  .back[data-step="3"] {
-    right: 4vw;
-  }
-  .front[data-step="1"],
-  .front[data-step="3"] {
-    left: 5vw;
-  }
-  .copies {
-    left: var(--gutter);
-    right: var(--gutter);
-    width: auto;
-    bottom: 14vh;
-    height: 38vh;
-  }
-  .copy {
-    font-size: 22px;
-  }
-  .copyTitle {
-    padding-bottom: 12px;
-    margin-bottom: 6px;
+
+  .text {
+    font-size: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro,
-  .fixed {
+  .intro {
     height: auto;
     padding: 16vh var(--gutter) 10vh;
   }
@@ -324,30 +289,14 @@
     height: 60vh;
     margin-bottom: 6vh;
   }
-  .statement,
-  .moment,
-  .onAir,
-  .word,
-  .copies {
+  .statement {
     position: relative;
     inset: auto;
-    transform: none;
-    width: auto;
-    height: auto;
   }
-  .pass {
-    display: none;
+  .onAir i {
+    animation: none;
   }
-  .momentInner,
-  .wordInner {
-    gap: 0.4em;
-  }
-  .copies {
-    display: grid;
-    gap: 6vh;
-    margin-top: 6vh;
-  }
-  .copy {
-    position: relative;
+  .rule {
+    background: var(--live);
   }
 }

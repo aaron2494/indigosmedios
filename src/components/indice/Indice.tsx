@@ -4,8 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, media } from "@/animation/gsap";
 import { useAirTime, type AirTime } from "@/hooks/useAirTime";
-import { contact, daypartAt, entries, inOffice, intro, watch, type Entry } from "@/content/indice";
+import { contact, daypartAt, entries, inOffice, intro, services, watch, type Entry } from "@/content/indice";
 import s from "./Indice.module.css";
+
+/** Todo lo que puede mostrar la imagen que sigue al cursor: servicios y filas. */
+const previews = [
+  ...services.columns.flatMap((c) => c.items.map((it) => ({ id: it.n, src: it.preview }))),
+  ...entries.map((e) => ({ id: e.id, src: e.preview })),
+];
 
 /**
  * DEMO 3 — Al aire.
@@ -82,14 +88,50 @@ export function Indice() {
             {intro.kicker} <span className={s.dim}>· {intro.city} · {intro.years}</span>
           </p>
           <h1 className={`serif ${s.headline}`}>{intro.headline}</h1>
-          <p className={s.caption}>
-            {intro.lead} <s>{intro.struck}</s> {intro.answer}
-          </p>
+          <p className={s.caption}>{intro.statement}</p>
         </div>
         <OnAir time={time} />
       </section>
 
-      <ol className={s.list} data-has-open={open ? "" : undefined}>
+      <section id="servicios" className={s.services} aria-labelledby="servicios-title">
+        <h2 id="servicios-title" className={s.servicesTitle}>
+          <span className="display">
+            {services.lead} <s>{services.struck}</s>
+          </span>{" "}
+          <span className="serif">{services.answer}</span>
+        </h2>
+        <div className={s.columns}>
+          {services.columns.map((col, c) => (
+            <div key={col.id} className={s.column}>
+              <header className={s.colHead}>
+                <p className={s.colLabel}>
+                  Columna {c + 1} · {col.label}
+                </p>
+                <h3 className={`display ${s.colTitle}`}>{col.title}</h3>
+              </header>
+              {col.items.map((item) => (
+                <article
+                  key={item.n}
+                  className={s.service}
+                  onPointerEnter={() => setHover(item.n)}
+                  onPointerLeave={() => setHover((h) => (h === item.n ? null : h))}
+                >
+                  <p className={`display ${s.serviceWord}`}>
+                    <span className={s.num}>{item.n}</span> {item.word}
+                    {item.ongoing && <span className={`${s.dot} ${s.pulse}`} aria-label="Siempre en curso" />}
+                  </p>
+                  <h4 className={`serif ${s.serviceTitle}`}>{item.title}</h4>
+                  {item.body.map((b) => (
+                    <p key={b}>{b}</p>
+                  ))}
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ol className={s.list} data-has-open={open ? "" : undefined} start={5}>
         {entries.map((entry, i) => {
           const isOpen = open === entry.id;
           return (
@@ -106,12 +148,9 @@ export function Indice() {
                   onPointerEnter={() => setHover(entry.id)}
                   onPointerLeave={() => setHover((h) => (h === entry.id ? null : h))}
                 >
-                  <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={s.num}>{String(i + 5).padStart(2, "0")}</span>
                   <span className={`display ${s.word}`}>{entry.word}</span>
-                  <span className={s.tag}>
-                    {entry.ongoing && <span className={`${s.dot} ${s.pulse}`} aria-hidden />}
-                    {entry.tag}
-                  </span>
+                  <span className={s.tag}>{entry.tag}</span>
                 </button>
               </h2>
               <div
@@ -164,8 +203,8 @@ export function Indice() {
 
       {follow && (
         <div ref={followerRef} className={s.follower} data-on={preview ? "" : undefined} aria-hidden>
-          {entries.map((e) => (
-            <img key={e.id} src={e.preview} alt="" data-active={preview === e.id ? "" : undefined} />
+          {previews.map((p) => (
+            <img key={p.id} src={p.src} alt="" data-active={preview === p.id ? "" : undefined} />
           ))}
         </div>
       )}
@@ -241,22 +280,6 @@ function reveal(id: string, behavior: ScrollBehavior) {
 
 function Panel({ entry }: { entry: Entry }) {
   switch (entry.kind) {
-    case "servicio":
-      return (
-        <div className={s.service}>
-          <div className={s.copy}>
-            <h3 className={`serif ${s.title}`}>{entry.title}</h3>
-            {entry.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className={s.pair}>
-            {entry.images.map((src, i) => (
-              <img key={src} src={src} alt="" loading="lazy" data-shape={i === 0 ? "tall" : "wide"} />
-            ))}
-          </div>
-        </div>
-      );
     case "experiencias":
       return (
         <>

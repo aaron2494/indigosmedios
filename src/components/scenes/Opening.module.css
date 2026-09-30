@@ -138,31 +138,6 @@
 .f5 { width: 22vw; aspect-ratio: 16 / 10; }
 .f6 { width: 14vw; aspect-ratio: 5 / 6; }
 
-.slot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 1.1em;
-  overflow: hidden;
-  font-size: clamp(48px, 9vw, 160px);
-  line-height: 1.1em;
-  text-align: center;
-  color: var(--paper);
-  z-index: 2;
-}
-
-.slotInner {
-  display: flex;
-  flex-direction: column;
-}
-
-.slotInner > span {
-  height: 1.1em;
-  white-space: nowrap;
-}
-
 /* ——— El equipo y los años. ——— */
 .statement {
   position: absolute;
@@ -226,7 +201,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .entry,
   .frame,
-  .slot,
   .statement,
   .yearsBlock,
   .entryLabel {
@@ -234,7 +208,6 @@
   }
   /* La foto de entrada está visible desde el inicio: es lo que se ve dentro de las letras. */
   .frame,
-  .slot,
   .statement,
   .yearsBlock,
   .entryLabel {
@@ -308,9 +281,6 @@
   .f4 { width: 40vw; }
   .f5 { width: 54vw; }
   .f6 { width: 36vw; }
-  .slot {
-    font-size: 13vw;
-  }
   .statement {
     inset: 0 var(--gutter);
     grid-template-columns: 1fr;
@@ -342,7 +312,6 @@
   .headline,
   .entry,
   .orbit,
-  .slot,
   .statement,
   .entryLabel {
     position: relative;
@@ -374,15 +343,6 @@
     left: auto;
     top: auto;
     width: auto;
-  }
-  .slot {
-    height: auto;
-  }
-  .slotInner {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.3em;
   }
   .hint {
     display: none;

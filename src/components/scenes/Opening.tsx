@@ -22,7 +22,7 @@ const FLIGHT = [
 /**
  * ACTOS 0 + 1 — Apertura y órbita de medios. Una sola toma continua:
  * INDIGO (máscara de campañas) → la cámara entra por la O → la imagen se vuelve
- * un medio más → los medios pasan en profundidad → el equipo, 20 años.
+ * un medio más → los medios pasan en profundidad → el mensaje, 20 años.
  */
 export function Opening() {
   const root = useRef<HTMLElement>(null);
@@ -56,12 +56,12 @@ export function Opening() {
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: desktop ? "+=650%" : "+=520%",
+            end: desktop ? "+=430%" : "+=360%",
             pin: q(`.${s.stage}`)[0],
             scrub: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) =>
-              setScene({ chapter: "home", status: self.progress < 0.32 ? liveStatus.opening : liveStatus.orbit }),
+              setScene({ chapter: "home", status: self.progress < 0.4 ? liveStatus.opening : liveStatus.orbit }),
           },
         });
 
@@ -98,33 +98,25 @@ export function Opening() {
         q(`.${s.frame}`).forEach((frame, i) => {
           const [dx, dy] = FLIGHT[i % FLIGHT.length];
           const reach = desktop ? 0.62 : 0.5;
-          const at = flightStart + 0.3 + i * 0.46;
+          const at = flightStart + 0.3 + i * 0.3;
           tl.fromTo(
             frame,
             { xPercent: -50, yPercent: -50, x: () => dx * innerWidth * 0.12, y: () => dy * innerHeight * 0.12, scale: 0.32 },
-            { x: () => dx * innerWidth * reach, y: () => dy * innerHeight * reach, scale: 1.9, duration: 2.6, ease: "power2.in" },
+            { x: () => dx * innerWidth * reach, y: () => dy * innerHeight * reach, scale: 1.9, duration: 2.2, ease: "power2.in" },
             at,
           )
             .fromTo(frame, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, at)
-            .to(frame, { autoAlpha: 0, duration: 0.4 }, at + 2.2);
+            .to(frame, { autoAlpha: 0, duration: 0.4 }, at + 1.8);
         });
 
-        // El slot: las cuatro palabras que resumen el oficio, una a la vez.
-        const slot = q(`.${s.slotInner}`)[0];
-        tl.fromTo(q(`.${s.slot}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, flightStart + 0.2);
-        tl.fromTo(slot, { yPercent: 25 }, { yPercent: 0, duration: 0.6, ease: ease.cine }, flightStart + 0.2);
-        home.pillars.slice(1).forEach((_, k) => {
-          tl.to(slot, { yPercent: -25 * (k + 1), duration: 0.6, ease: ease.cine }, flightStart + 1.3 + k * 1.1);
-        });
-        tl.to(q(`.${s.slot}`), { autoAlpha: 0, duration: 0.4 }, flightStart + 4.4);
-
-        // — El equipo y los años: lo que sostiene todo lo anterior.
+        // — El mensaje y los años: entra mientras pasan los últimos medios, sin esperar a que la órbita termine.
         const counter = { v: 0 };
         const num = q(`.${s.years}`)[0];
-        tl.fromTo(q(`.${s.statement}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 9.9)
-          .fromTo(q(`.${s.statement} .line > span`), { yPercent: 110, y: 0 }, { yPercent: 0, duration: 0.8, stagger: 0.2, ease: ease.soft }, 9.9)
-          .to(counter, { v: home.years, duration: 1.4, ease: ease.soft, onUpdate: () => (num.textContent = String(Math.round(counter.v))) }, 10.2)
-          .fromTo(q(`.${s.yearsBlock}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 10.2)
+        const statementAt = flightStart + 3.4;
+        tl.fromTo(q(`.${s.statement}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, statementAt)
+          .fromTo(q(`.${s.statement} .line > span`), { yPercent: 110, y: 0 }, { yPercent: 0, duration: 0.8, stagger: 0.2, ease: ease.soft }, statementAt)
+          .to(counter, { v: home.years, duration: 1.4, ease: ease.soft, onUpdate: () => (num.textContent = String(Math.round(counter.v))) }, statementAt + 0.3)
+          .fromTo(q(`.${s.yearsBlock}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, statementAt + 0.3)
           .to({}, { duration: 0.8 });
       });
 
@@ -173,14 +165,6 @@ export function Opening() {
             <Media key={m.kind} src={m.src} alt={m.alt} label={m.kind} className={`${s.frame} ${s[`f${i}`]}`} />
           ))}
         </div>
-
-        <p className={`serif ${s.slot}`}>
-          <span className={s.slotInner}>
-            {home.pillars.map((p) => (
-              <span key={p}>{p}</span>
-            ))}
-          </span>
-        </p>
 
         <div className={s.statement}>
           <p className="display">

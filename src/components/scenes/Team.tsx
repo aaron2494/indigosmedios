@@ -27,7 +27,7 @@ export function Team() {
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: "+=400%",
+            end: "+=300%",
             pin: q(`.${s.stage}`)[0],
             scrub: 1,
           },

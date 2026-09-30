@@ -54,7 +54,7 @@ export function Services() {
           scrollTrigger: {
             trigger: q(`.${s.intro}`)[0],
             start: "top top",
-            end: "+=220%",
+            end: "+=150%",
             pin: true,
             scrub: 1,
             onUpdate: () => status(false),
@@ -83,7 +83,7 @@ export function Services() {
           scrollTrigger: {
             trigger: q(`.${s.board}`)[0],
             start: "top top",
-            end: `+=${services.length * 110}%`,
+            end: `+=${services.length * 75}%`,
             pin: true,
             scrub: 1,
             onUpdate: (self) => status(self.progress * tl.duration() >= cut),

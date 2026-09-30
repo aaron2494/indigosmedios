@@ -20,19 +20,19 @@
   pointer-events: auto;
 }
 
-/* Difference, igual que la navegación: se lee sobre noche, papel o fotografía. */
-.pillWrap {
-  color: var(--paper);
-  mix-blend-mode: difference;
-}
-
+/*
+ * Sólida, sin blend: con `difference` sobre papel se vuelve un contorno gris que se
+ * pierde. El índigo de la paleta (oscurecido para contraste AA) se lee igual sobre
+ * noche, papel o fotografía.
+ */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  color: inherit;
-  border: 1px solid currentColor;
+  color: var(--paper);
+  background: color-mix(in oklab, var(--signal) 80%, var(--ink));
+  border: 1px solid color-mix(in oklab, var(--paper) 35%, transparent);
   border-radius: 999px;
   transition: background 0.4s var(--ease-inertia), color 0.4s var(--ease-inertia);
 }
@@ -41,6 +41,7 @@
 .pill[aria-expanded="true"] {
   background: var(--paper);
   color: var(--ink);
+  border-color: var(--ink);
 }
 
 .dot {

@@ -42,7 +42,6 @@ export function FloatingContact() {
 
   return (
     <div ref={root} className={`${s.root} ${visible ? s.visible : ""}`} inert={!visible}>
-      {/* Panel y píldora por separado: la píldora se mezcla (difference), el panel es sólido. */}
       <div id="floating-contact-panel" className={`${s.panel} ${expanded ? s.panelOpen : ""}`} inert={!expanded}>
         {[contacto.whatsapp, contacto.mail].map((c) => (
           <a
@@ -58,18 +57,16 @@ export function FloatingContact() {
         ))}
       </div>
 
-      <div className={s.pillWrap}>
-        <button
-          className={`eyebrow ${s.pill}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={expanded}
-          aria-controls="floating-contact-panel"
-        >
-          <span className={s.dot} aria-hidden />
-          {expanded ? "Cerrar" : "Hablemos"}
-          <span aria-hidden>{expanded ? "×" : "→"}</span>
-        </button>
-      </div>
+      <button
+        className={`eyebrow ${s.pill}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={expanded}
+        aria-controls="floating-contact-panel"
+      >
+        <span className={s.dot} aria-hidden />
+        {expanded ? "Cerrar" : "Hablemos"}
+        <span aria-hidden>{expanded ? "×" : "→"}</span>
+      </button>
     </div>
   );
 }

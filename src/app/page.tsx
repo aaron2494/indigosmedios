@@ -1,6 +1,7 @@
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { SceneNav } from "@/components/navigation/SceneNav";
 import { LiveStatus } from "@/components/navigation/LiveStatus";
+import { FloatingContact } from "@/components/navigation/FloatingContact";
 import { Cursor } from "@/components/ui/Cursor";
 import { Opening } from "@/components/scenes/Opening";
 import { Team } from "@/components/scenes/Team";
@@ -27,6 +28,7 @@ export default function Page() {
         <Closing />
       </main>
       <LiveStatus />
+      <FloatingContact />
       <Cursor />
     </SmoothScroll>
   );

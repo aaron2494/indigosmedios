@@ -1,0 +1,114 @@
+.root {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) - 4px);
+  z-index: 52;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease-inertia),
+    transform 0.6s var(--ease-inertia);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Difference, igual que la navegación: se lee sobre noche, papel o fotografía. */
+.pillWrap {
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  transition: background 0.4s var(--ease-inertia), color 0.4s var(--ease-inertia);
+}
+
+.pill:hover,
+.pill[aria-expanded="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.panel {
+  display: grid;
+  min-width: min(280px, calc(100vw - var(--gutter) * 2));
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid color-mix(in oklab, var(--paper) 25%, transparent);
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transition:
+    clip-path 0.7s var(--ease-inertia),
+    opacity 0.3s;
+}
+
+.panelOpen {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.channel {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  transition: background 0.4s var(--ease-inertia);
+}
+
+.channel + .channel {
+  border-top: 1px solid color-mix(in oklab, var(--paper) 15%, transparent);
+}
+
+.channel:hover,
+.channel:focus-visible {
+  background: var(--ink-2);
+}
+
+.channel .eyebrow {
+  color: var(--muted);
+}
+
+.value {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .panel,
+  .pill,
+  .channel {
+    transition: none;
+  }
+  .dot {
+    animation: none;
+  }
+}

@@ -9,9 +9,9 @@ import s from "./Team.module.css";
 
 /**
  * ACTO 2 — Un equipo que está cerca.
- * La noche se abre en papel (lo humano). Se lee al ritmo del scroll, no en bloque.
- * Después, cada verbo del oficio mueve la imagen: el trabajo se ve, no se enumera.
- * La promesa final ("involucrado de principio a fin") abre Credits, sin pausa muerta.
+ * La noche se abre en papel (lo humano). El texto se escribe solo al llegar:
+ * no hay que scrollear para terminar de leerlo. Después, un solo gesto de scroll
+ * y el oficio aparece verbo por verbo, uno abajo del otro, tildado.
  */
 export function Team() {
   const root = useRef<HTMLElement>(null);
@@ -22,38 +22,39 @@ export function Team() {
       const mm = gsap.matchMedia();
 
       mm.add(media.motion, () => {
-        const tl = gsap.timeline({
-          defaults: { ease: ease.linear },
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: "+=300%",
-            pin: q(`.${s.stage}`)[0],
-            scrub: 1,
-          },
-        });
-
         // La misma O de la apertura vuelve a abrirse, esta vez en papel.
-        tl.fromTo(q(`.${s.paper}`), { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 1.1, ease: ease.cine }, 0)
-          .fromTo(q(`.${s.title} .line > span`), { yPercent: 110, y: 0 }, { yPercent: 0, duration: 0.8, stagger: 0.18, ease: ease.soft }, 0.8)
-          .fromTo(q(`.${s.eyebrowTop}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.8)
-          // Lectura guiada: cada palabra se enciende cuando le toca.
-          .fromTo(q(`.${s.word}`), { opacity: 0.12 }, { opacity: 1, duration: 0.1, stagger: 0.07 }, 1.6)
-          .to(q(`.${s.intro}`), { yPercent: -18, autoAlpha: 0, duration: 0.7, ease: ease.cine }, 3.9)
-          .fromTo(q(`.${s.noFormula}`), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, 4.2);
+        gsap.fromTo(
+          q(`.${s.paper}`),
+          { clipPath: "circle(0% at 50% 30%)" },
+          {
+            clipPath: "circle(150% at 50% 30%)",
+            ease: ease.linear,
+            scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 15%", scrub: 0.6 },
+          },
+        );
 
-        // Verbos: cada uno cambia la escena.
-        const verbs = q(`.${s.verbInner}`)[0];
-        const frames = q(`.${s.verbFrame}`);
-        const t0 = 4.6;
-        tl.fromTo(q(`.${s.verbs}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t0);
-        indigo.verbs.forEach((_, i) => {
-          const at = t0 + i * 0.95;
-          if (i > 0) tl.to(verbs, { yPercent: (-100 / indigo.verbs.length) * i, duration: 0.5, ease: ease.cine }, at);
-          tl.fromTo(frames[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: ease.cine }, at)
-            .fromTo(frames[i].querySelector("img"), { scale: 1.25 }, { scale: 1, duration: 1, ease: ease.soft }, at);
+        // Al llegar, el texto se completa solo (no depende de seguir scrolleando).
+        gsap
+          .timeline({
+            defaults: { ease: ease.inertia },
+            scrollTrigger: { trigger: q(`.${s.intro}`)[0], start: "top 65%", toggleActions: "play none none none" },
+          })
+          .fromTo(q(`.${s.eyebrowTop}`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0)
+          .fromTo(q(`.${s.title} .line > span`), { yPercent: 110, y: 0 }, { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0)
+          .fromTo(q(`.${s.word}`), { opacity: 0.12 }, { opacity: 1, duration: 0.3, stagger: 0.035, ease: ease.soft }, 0.5);
+
+        // "No trabajamos con fórmulas cerradas": un solo scroll y aparece todo, de a uno.
+        const method = gsap.timeline({
+          defaults: { ease: ease.inertia },
+          scrollTrigger: { trigger: q(`.${s.method}`)[0], start: "top 70%", toggleActions: "play none none none" },
         });
-        // Sin pausa final: la promesa del equipo abre la escena siguiente (Credits).
+        method.fromTo(q(`.${s.noFormula}`), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0);
+        q(`.${s.verb}`).forEach((verb, i) => {
+          const at = 0.45 + i * 0.38;
+          method
+            .fromTo(verb, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.8 }, at)
+            .fromTo(verb.querySelector("[data-check]"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: ease.soft }, at + 0.25);
+        });
       });
 
       trackScene(root.current!, { chapter: "indigo", status: liveStatus.team });
@@ -64,46 +65,39 @@ export function Team() {
 
   return (
     <section id="indigo" ref={root} className={s.scene} data-chapter="indigo">
-      <div className={s.stage}>
-        <div className={s.paper}>
-          <div className={s.intro}>
-            <p className={`eyebrow ${s.eyebrowTop}`}>02 — Indigo</p>
-            <h2 className={`display ${s.title}`}>
-              {indigo.title.map((l) => (
-                <span className="line" key={l}>
-                  <span>{l}</span>
-                </span>
-              ))}
-            </h2>
-            <p className={`serif ${s.philosophy}`}>
-              {indigo.philosophy.split(" ").map((w, i) => (
-                <span key={i} className={s.word}>
-                  {w}{" "}
-                </span>
-              ))}
-            </p>
-          </div>
-
-          <p className={`serif ${s.noFormula}`}>{indigo.noFormula}</p>
-
-          <div className={s.verbs}>
-            <p className={`display ${s.verbMask}`}>
-              <span className={s.verbInner}>
-                {indigo.verbs.map((v) => (
-                  <span key={v.word}>{v.word}</span>
-                ))}
+      <div className={s.paper}>
+        <div className={s.intro}>
+          <p className={`eyebrow ${s.eyebrowTop}`}>02 — Indigo</p>
+          <h2 className={`display ${s.title}`}>
+            {indigo.title.map((l) => (
+              <span className="line" key={l}>
+                <span>{l}</span>
               </span>
-            </p>
-          </div>
-
-          <div className={s.verbStack}>
-            {indigo.verbs.map((v) => (
-              <figure key={v.word} className={s.verbFrame}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={v.src} alt={v.alt} loading="lazy" decoding="async" />
-              </figure>
             ))}
-          </div>
+          </h2>
+          <p className={`serif ${s.philosophy}`}>
+            {indigo.philosophy.split(" ").map((w, i) => (
+              <span key={i} className={s.word}>
+                {w}{" "}
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <div className={s.method}>
+          <p className={`serif ${s.noFormula}`}>{indigo.noFormula}</p>
+          <ul className={s.verbs}>
+            {indigo.verbs.map((v, i) => (
+              <li key={v.word} className={`display ${s.verb}`}>
+                <span className={s.num}>0{i + 1}</span>
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <rect x="2" y="2" width="20" height="20" />
+                  <path data-check d="M6 12.5 L10.5 17 L18.5 7" pathLength={1} />
+                </svg>
+                {v.word}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

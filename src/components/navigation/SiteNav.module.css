@@ -1,0 +1,222 @@
+/* ——— Barra de secciones, arriba de todo ——— */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 52;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  color: var(--paper);
+  background: color-mix(in oklab, var(--ink) 90%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid color-mix(in oklab, var(--violet) 30%, transparent);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo img {
+  height: 28px;
+  width: auto;
+}
+
+.menu {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+
+.menuItem {
+  position: relative;
+  padding: 6px 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.menuItem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--violet);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-inertia);
+}
+
+.menuItem:hover,
+.menuItem[aria-current] {
+  opacity: 1;
+}
+
+.menuItem[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.menuBtn,
+.mobileBar,
+.sheet {
+  display: none;
+}
+
+/* ——— El hilo de progreso, al costado (difference: se lee sobre noche y sobre papel) ——— */
+.rail {
+  position: fixed;
+  right: calc(var(--gutter) + 4px);
+  top: 22vh;
+  bottom: 16vh;
+  width: 140px;
+  z-index: 51;
+  color: var(--paper);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.track {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in oklab, currentColor 25%, transparent);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.knot {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition:
+    background 0.4s,
+    transform 0.6s var(--ease-inertia);
+}
+
+.done .dot,
+.active .dot {
+  background: currentColor;
+}
+
+.active .dot {
+  transform: scale(1.5);
+}
+
+.knotLabel {
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.5s var(--ease-inertia),
+    transform 0.5s var(--ease-inertia);
+}
+
+.knot:hover .knotLabel,
+.active .knotLabel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 899px) {
+  .bar {
+    height: 54px;
+  }
+  .logo img {
+    height: 24px;
+  }
+  .menu,
+  .rail {
+    display: none;
+  }
+  .menuBtn {
+    display: block;
+    padding: 6px 0;
+  }
+  .mobileBar {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+  }
+  .mobileFill {
+    position: absolute;
+    inset: 0;
+    background: var(--violet);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .sheet {
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    inset: 0;
+    z-index: 51;
+    padding: var(--gutter) var(--gutter) 12vh;
+    color: var(--paper);
+    background: var(--ink);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.9s var(--ease-inertia);
+    pointer-events: none;
+  }
+  .sheetOpen {
+    clip-path: inset(0);
+    pointer-events: auto;
+  }
+  .sheet ol {
+    list-style: none;
+  }
+  .sheetItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13vw;
+    padding: 0.04em 0;
+  }
+  .sheetItem[aria-current] {
+    color: var(--violet);
+  }
+  .sheetNum {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding-top: 0.7em;
+  }
+}

@@ -1,136 +1,116 @@
 .scene {
   position: relative;
-  padding: 12vh calc(var(--gutter) + 120px) 10vh var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 5vw;
+  min-height: 90svh;
+  padding: 10vh calc(var(--gutter) + 150px) 14vh var(--gutter);
   background: var(--paper);
   color: var(--ink);
   overflow: clip;
 }
 
+.kicker {
+  margin-bottom: 3vh;
+  color: var(--violet);
+}
+
 .promise {
   max-width: 14em;
-  font-size: clamp(40px, 5.6vw, 104px);
+  font-size: clamp(30px, 3.4vw, 64px);
 }
 
 .promise :global(.line):last-child {
-  color: var(--signal);
+  color: var(--violet);
 }
 
-.kicker {
-  margin: 10vh 0 3vh;
-  color: var(--signal);
+/* Fotos pegadas sobre la mesa, firmadas: más chicas y más cercanas. */
+.members {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 32px);
+}
+
+.member {
+  width: min(240px, 30%);
+  padding: 9px 9px 14px;
+  background: #fbf9f4;
+  box-shadow: 0 18px 34px -22px color-mix(in oklab, var(--ink) 75%, transparent);
+  /* `translate`, no `transform`: el transform es de GSAP (entrada y rotación). */
+  transition: translate 0.6s var(--ease-inertia);
+}
+
+.member:nth-child(2) {
+  margin-top: 6vh;
+}
+
+.member:hover {
+  translate: 0 -8px;
+}
+
+.photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.8s var(--ease-inertia);
+}
+
+/* De cerca, la foto recupera su color. */
+.member:hover .photo img {
+  filter: grayscale(0);
+}
+
+.name {
+  margin-top: 12px;
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.1;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .promise :global(.line) > span {
     transform: translateY(110%);
   }
+  .member {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
-.list {
-  list-style: none;
-  border-top: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
-}
-
-.row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 70px 1fr;
-  align-items: center;
-  padding: 2.2vh 0 1.6vh;
-  border-bottom: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
-  transition: opacity 0.7s var(--ease-inertia), color 0.7s var(--ease-inertia);
-}
-
-.name {
-  font-size: clamp(48px, 8.2vw, 160px);
-  white-space: nowrap;
-}
-
-.index {
-  align-self: start;
-  padding-top: 1.4em;
-}
-
-/* Al elegir a una persona, las otras se corren a un costado. */
-.dimmed .row {
-  opacity: 0.18;
-}
-
-.dimmed .on {
-  opacity: 1;
-  color: var(--signal);
-}
-
-.inline {
-  display: none;
-}
-
-.portrait {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: min(22vw, 340px);
-  aspect-ratio: 3 / 4;
-  margin: calc(min(22vw, 340px) * -0.66) 0 0 calc(min(22vw, 340px) * -0.5);
-  pointer-events: none;
-  z-index: 5;
-}
-
-.shot {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  clip-path: inset(50% 50% 50% 50%);
-  transition: clip-path 0.8s var(--ease-inertia);
-}
-
-.shotOn {
-  clip-path: inset(0 0 0 0);
-}
-
-.shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.15);
-  transition: transform 1.2s var(--ease-inertia);
-}
-
-.shotOn img {
-  transform: scale(1);
-}
-
-@media (max-width: 899px), (pointer: coarse) {
+@media (max-width: 899px) {
   .scene {
-    padding-right: var(--gutter);
+    grid-template-columns: 1fr;
+    gap: 6vh;
+    min-height: auto;
+    padding: 6vh var(--gutter) 12vh;
   }
   .promise {
-    font-size: 11vw;
+    font-size: 8vw;
   }
-  .portrait {
-    display: none;
+  .members {
+    gap: 8px;
   }
-  .row {
-    grid-template-columns: 36px 1fr;
-    row-gap: 2vh;
+  .member {
+    width: 33%;
+    padding: 5px 5px 8px;
+  }
+  .member:nth-child(2) {
+    margin-top: 3vh;
   }
   .name {
-    font-size: 12.5vw;
-    white-space: normal;
+    font-size: 13px;
+    margin-top: 6px;
   }
-  .inline {
-    display: block;
-    grid-column: 2;
-    width: 58%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-  }
-  .inline img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .dimmed .row {
-    opacity: 1;
+  .photo img {
+    filter: none;
   }
 }

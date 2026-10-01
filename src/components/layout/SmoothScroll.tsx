@@ -17,7 +17,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const raf = (time: number) => instance?.raf(time * 1000);
 
     if (!reduced) {
-      instance = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+      instance = new Lenis({ lerp: 0.13, wheelMultiplier: 1.15 });
       instance.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
@@ -42,7 +42,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 export function useScrollTo() {
   const lenis = use(LenisContext);
   return (target: string) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    if (lenis) lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
     else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
   };
 }

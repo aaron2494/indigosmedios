@@ -302,3 +302,21 @@ src/
 │   └── scenes/          un componente por acto, cada uno dueño de su timeline
 └── hooks/               useSceneStatus, useClock
 ```
+
+---
+
+## La web (home) — ajustes tras la devolución de Indigo
+
+La home parte de la Demo 1 y toma piezas de la Demo 2:
+
+| Sección | Qué cambió |
+|---|---|
+| General | Scroll y cursor más ágiles; recorridos fijados mucho más cortos (~10 pantallas en total). Barra de secciones arriba con el logo y el hilo de progreso al costado (Demo 2) con los mismos nombres. Botón directo a WhatsApp siempre visible. Violeta de Indigo en lugar del rojo. Títulos más chicos y menos condensados; itálica más calma (Newsreader). El cursor es el isotipo. |
+| Indigo | El texto se completa solo al llegar. "No trabajamos con fórmulas cerradas": con un solo scroll aparecen los verbos, de a uno y uno abajo del otro. El equipo, como fotos firmadas (Demo 2), con "Majo". |
+| Experiencias | Base: "Al aire" de la Demo 2. Pared de pantallas, cada una con su título; las fotos se turnan y se mueven solas. |
+| Servicios | Sin fotos ni columnas: título + subtítulo, y al tocar se abre la explicación. |
+| Contacto | Sin la transición de fotos. WhatsApp 11 3823-1600 y los mails de Luna y Martina. |
+
+Pendientes de material: logo e isotipo oficiales (`public/brand/`), foto de CABA para la
+entrada por la O (`home.entry` en `src/content/indigo.ts`), y fotos y nombres reales de las
+experiencias (`experiencias.items`).

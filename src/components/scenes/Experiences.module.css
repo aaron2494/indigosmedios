@@ -1,129 +1,185 @@
 .scene {
   position: relative;
-  background: var(--ink);
-}
-
-.stage {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.header {
-  position: absolute;
-  left: var(--gutter);
-  top: 18vh;
-  width: 26vw;
   display: grid;
-  gap: 2.4vh;
-  z-index: 2;
-  pointer-events: none;
+  align-content: center;
+  gap: 4vh;
+  min-height: 100svh;
+  padding: calc(60px + 8vh) calc(var(--gutter) + 150px) 12vh var(--gutter);
+  background: var(--ink);
+  overflow: clip;
+}
+
+/* ——— Título con protagonismo ——— */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2vh 4vw;
+}
+
+.kicker {
+  flex-basis: 100%;
+  color: var(--violet);
 }
 
 .title {
-  font-size: clamp(36px, 4.4vw, 80px);
+  font-size: clamp(40px, 5.2vw, 96px);
   line-height: 1;
 }
 
-.count {
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 0.6em;
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
-/* Grilla de impacto 4×4: planos altos, anchos y chicos, sin huecos.
-   A la derecha deja lugar al índice de capítulos. */
-.grid {
-  position: absolute;
-  top: 12vh;
-  bottom: 8vh;
-  left: 32vw;
-  right: calc(var(--gutter) + 110px);
+.live i,
+.kind i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+  animation: live 1.2s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ——— La pared: 4 × 3, planos grandes y chicos, sin huecos ——— */
+.wall {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  height: min(72svh, 62vw);
 }
 
-.grid li:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
-.grid li:nth-child(2) { grid-area: 1 / 2 / 2 / 4; }
-.grid li:nth-child(3) { grid-area: 1 / 4 / 2 / 5; }
-.grid li:nth-child(4) { grid-area: 2 / 4 / 4 / 5; }
-.grid li:nth-child(5) { grid-area: 2 / 2 / 3 / 4; }
-.grid li:nth-child(6) { grid-area: 4 / 4 / 5 / 5; }
-.grid li:nth-child(7) { grid-area: 3 / 1 / 5 / 2; }
-.grid li:nth-child(8) { grid-area: 3 / 2 / 5 / 4; }
+.wall li:nth-child(1) { grid-area: 1 / 1 / 3 / 3; }
+.wall li:nth-child(2) { grid-area: 1 / 3 / 2 / 4; }
+.wall li:nth-child(3) { grid-area: 1 / 4 / 3 / 5; }
+.wall li:nth-child(4) { grid-area: 2 / 3 / 3 / 4; }
+.wall li:nth-child(5) { grid-area: 3 / 1 / 4 / 2; }
+.wall li:nth-child(6) { grid-area: 3 / 2 / 4 / 4; }
+.wall li:nth-child(7) { grid-area: 3 / 4 / 4 / 5; }
 
-.cell,
-.slotMedia {
-  width: 100%;
-  height: 100%;
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--paper) 10%, transparent);
 }
 
-.cell img {
-  transform: scale(1.18);
-}
-
-/* La última foto a pantalla completa, recortada por clip-path a su celda. */
-.window {
+/* Las fotos de cada campaña se turnan: fundido + un travelling lento. */
+.screen img {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  clip-path: inset(100% 0 0 0);
-}
-
-.windowMedia {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.14);
+  transition:
+    opacity 1.1s var(--ease-inertia),
+    transform 7s linear;
+}
+
+.screen img.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Capa violeta: el color de Indigo en todas las pantallas; al mirar una, se va. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--ink) 85%, transparent), transparent 55%),
+    color-mix(in oklab, var(--violet) 30%, transparent);
+  transition: opacity 0.6s var(--ease-inertia);
+  pointer-events: none;
+}
+
+.screen:hover::after {
+  opacity: 0.55;
+}
+
+.kind {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--paper);
+}
+
+.name {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1;
+  font-size: clamp(20px, 1.9vw, 34px);
+  color: var(--paper);
+}
+
+.wall li:nth-child(1) .name {
+  font-size: clamp(30px, 3.4vw, 60px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .slotMedia {
+  .header > *,
+  .screen {
+    opacity: 0;
     visibility: hidden;
-  }
-  .cell {
-    clip-path: inset(100% 0 0 0);
   }
 }
 
 @media (max-width: 899px) {
-  .header {
-    top: calc(var(--gutter) + 56px);
-    width: auto;
-    right: var(--gutter);
+  .scene {
+    padding: calc(54px + 6vh) var(--gutter) 10vh;
   }
   .title {
-    font-size: 9vw;
+    font-size: 10vw;
   }
-  .grid {
-    top: 34vh;
-    bottom: 9vh;
-    left: var(--gutter);
-    right: var(--gutter);
+  .wall {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 26vh;
     gap: 6px;
+  }
+  .wall li:nth-child(n) {
+    grid-area: auto;
+  }
+  .wall li:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .name {
+    font-size: 5.4vw;
+  }
+  .wall li:nth-child(1) .name {
+    font-size: 8vw;
   }
 }
 
-/* Sin motion: la grilla en el flujo, completa, sin ventana. */
 @media (prefers-reduced-motion: reduce) {
-  .stage {
-    height: auto;
-    padding: 14vh var(--gutter) 10vh;
+  .screen img {
+    transition: none;
+    transform: none;
   }
-  .header {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-    padding-bottom: 5vh;
-  }
-  .grid {
-    position: relative;
-    inset: auto;
-    height: 90vh;
-  }
-  .window {
-    display: none;
+  .live i,
+  .kind i {
+    animation: none;
   }
 }

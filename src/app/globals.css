@@ -5,7 +5,9 @@
   --paper: #eee8dc;
   --paper-2: #e2dac9;
   --signal: #5a4dff;
-  --live: #ff4d2e;
+  /* El violeta de Indigo: acento de marca y color de "lo que está vivo" (antes era rojo). */
+  --violet: #8a4dff;
+  --live: var(--violet);
   --fg: var(--paper);
   --muted: color-mix(in oklab, var(--paper) 55%, transparent);
 
@@ -117,6 +119,28 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/*
+ * La web (home). Tipografía más suelta que en las demos: títulos menos condensados y
+ * más chicos, y una itálica serena (sin tanto firulete) para las frases humanas.
+ */
+.site {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+/* :where() no suma especificidad: las escenas siguen pudiendo ajustar su tipografía. */
+:where(.site) .display {
+  font-weight: 700;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+:where(.site) .serif {
+  font-weight: 350;
+  letter-spacing: -0.015em;
 }
 
 @media (pointer: fine) {

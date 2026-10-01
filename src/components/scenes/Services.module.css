@@ -1,46 +1,30 @@
 .scene {
   position: relative;
+  padding: 0 calc(var(--gutter) + 150px) 16vh var(--gutter);
   background: var(--ink);
 }
 
-/* ——— Parte 1: la frase ——— */
+/* ——— La frase ——— */
 .intro {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
+  min-height: 80svh;
+  display: grid;
+  align-content: center;
+  gap: 4vh;
+  padding: 14vh 0 8vh;
 }
 
-/* Opaco cuando se muestra: tapa a Experiencias mientras se va por detrás. */
-.bg {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-}
-
-.bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in oklab, var(--ink) 66%, transparent);
+.kicker {
+  color: var(--violet);
 }
 
 .statement {
-  position: absolute;
-  left: var(--gutter);
-  right: calc(var(--gutter) + 120px);
-  bottom: 12vh;
   display: grid;
-  gap: 3vh;
+  gap: 2.4vh;
   font-weight: inherit;
 }
 
 .lead {
-  font-size: clamp(64px, 11vw, 210px);
+  font-size: clamp(44px, 6.4vw, 124px);
 }
 
 .struck {
@@ -54,173 +38,116 @@
   right: -2%;
   top: 48%;
   height: 0.08em;
-  background: var(--paper);
+  background: var(--violet);
   transform-origin: left center;
 }
 
 .answer {
-  font-size: clamp(32px, 4.8vw, 88px);
-  line-height: 1;
+  font-size: clamp(28px, 3.6vw, 66px);
+  line-height: 1.05;
 }
 
-/* ——— Parte 2: el tablero de dos columnas ——— */
-/* A la derecha deja lugar al índice de capítulos; abajo, al estado vivo. */
-.board {
-  position: relative;
+/* ——— Los servicios: título y subtítulo; al tocar, la explicación ——— */
+.list {
+  list-style: none;
+  border-top: 1px solid color-mix(in oklab, var(--paper) 18%, transparent);
+}
+
+.item {
+  border-bottom: 1px solid color-mix(in oklab, var(--paper) 18%, transparent);
+}
+
+.head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: calc(var(--gutter) * 2 + 24px);
-  align-content: center;
-  min-height: 100svh;
-  padding: calc(var(--gutter) + 64px) calc(var(--gutter) + 140px) 64px var(--gutter);
-  background: var(--ink);
-}
-
-.column {
-  display: grid;
-  align-content: start;
-  gap: clamp(20px, 3.4vh, 40px);
-}
-
-.colHead {
-  display: grid;
-  gap: 10px;
-  padding-bottom: clamp(12px, 2vh, 20px);
-  border-bottom: 1px solid color-mix(in oklab, var(--paper) 22%, transparent);
-}
-
-.colHead :global(.eyebrow) {
-  color: var(--muted);
-}
-
-.colTitle {
-  font-size: clamp(30px, 3.2vw, 56px);
-}
-
-.service {
-  display: grid;
-  grid-template-columns: clamp(64px, 6.5vw, 110px) minmax(0, 1fr);
-  gap: clamp(14px, 1.4vw, 24px);
-  align-items: start;
-}
-
-.thumb {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-
-.thumb img {
+  grid-template-columns: 48px minmax(0, auto) minmax(0, 1fr) 28px;
+  align-items: baseline;
+  gap: 0 clamp(16px, 2.4vw, 40px);
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.word {
-  overflow: hidden;
-  font-size: clamp(34px, 3.9vw, 70px);
-  padding-top: 0.1em;
-}
-
-.word > span {
-  display: block;
+  padding: clamp(18px, 3vh, 30px) 0;
+  text-align: left;
 }
 
 .num {
-  font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  vertical-align: top;
-  color: var(--muted);
+  letter-spacing: 0.14em;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
 }
 
-.text {
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-  max-width: 48ch;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: color-mix(in oklab, var(--paper) 82%, transparent);
+.word {
+  font-size: clamp(32px, 3.8vw, 68px);
+  transition: color 0.4s var(--ease-inertia);
 }
 
 .title {
-  font-size: clamp(20px, 1.6vw, 26px);
-  line-height: 1.1;
-  color: var(--paper);
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.15;
+  color: color-mix(in oklab, var(--paper) 72%, transparent);
 }
 
-/* La línea del medio: el momento en que la campaña sale al aire. */
-.divider {
+.head:hover .word,
+.open .word {
+  color: var(--violet);
+}
+
+/* El + que se vuelve −. */
+.plus {
+  position: relative;
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  justify-self: end;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
   position: absolute;
-  top: calc(var(--gutter) + 64px);
-  bottom: 64px;
-  left: calc(var(--gutter) + (100% - var(--gutter) * 2 - 140px) / 2);
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-}
-
-.rule {
-  width: 1px;
-  height: 100%;
-  background: color-mix(in oklab, var(--paper) 20%, transparent);
-  transform-origin: top center;
-}
-
-.onAir {
-  position: absolute;
+  left: 0;
+  right: 0;
   top: 50%;
-  translate: 0 -50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px 5px;
-  white-space: nowrap;
-  background: var(--ink);
-  border: 1px solid var(--live);
-  color: var(--live);
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-inertia);
 }
 
-.onAir i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--live);
-  animation: pulse 1s ease-in-out infinite;
+.plus::after {
+  transform: rotate(90deg);
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.2;
-  }
+.open .plus::after {
+  transform: rotate(0deg);
 }
 
-.flash {
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 6;
+/* Altura animada sin medir: la fila de la grilla pasa de 0fr a 1fr. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-inertia);
+}
+
+.open .panel {
+  grid-template-rows: 1fr;
+}
+
+.body {
+  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  max-width: 60ch;
+  margin-left: calc(48px + clamp(16px, 2.4vw, 40px));
+  font-size: 16px;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+.body p:last-child {
+  padding-bottom: clamp(20px, 3.4vh, 34px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /*
-   * Relevo con Experiencias: la sección se monta sobre el último viewport de su pin.
-   * Transparente hasta fijarse, así no aparece una segunda copia de la foto subiendo.
-   */
-  .scene {
-    margin-top: -100svh;
-    background: transparent;
-  }
-  .bg {
-    opacity: 0;
-    visibility: hidden;
-  }
-  .shade {
-    opacity: 0;
-  }
   .lead :global(.line) > span,
   .answer :global(.line) > span {
     transform: translateY(110%);
@@ -228,75 +155,52 @@
   .strike {
     transform: scaleX(0);
   }
+  .item {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
-/* Mobile: las columnas se apilan y la línea del medio se vuelve horizontal. */
 @media (max-width: 899px) {
-  .statement {
-    right: var(--gutter);
+  .scene {
+    padding-right: var(--gutter);
+  }
+  .intro {
+    min-height: auto;
+    padding: 14vh 0 6vh;
   }
   .lead {
-    font-size: 17vw;
-  }
-  .answer {
-    font-size: 9vw;
-  }
-
-  .board {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 72px;
-    padding: 18vh var(--gutter) 14vh;
-  }
-
-  .column[data-col="1"] {
-    order: 3;
-  }
-
-  .divider {
-    position: relative;
-    inset: auto;
-    order: 2;
-    height: 1px;
-    justify-items: start;
-  }
-
-  .rule {
-    width: 100%;
-    height: 1px;
-    background: var(--live);
-  }
-
-  .onAir {
-    left: 0;
-  }
-
-  .word {
     font-size: 11vw;
   }
-
-  .text {
-    font-size: 16px;
+  .answer {
+    font-size: 7.4vw;
+  }
+  .head {
+    grid-template-columns: 32px minmax(0, 1fr) 24px;
+    row-gap: 6px;
+  }
+  .word {
+    font-size: 9vw;
+  }
+  .title {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 17px;
+  }
+  .plus {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .body {
+    margin-left: 32px;
+    font-size: 15px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro {
-    height: auto;
-    padding: 16vh var(--gutter) 10vh;
-  }
-  .bg {
-    position: relative;
-    height: 60vh;
-    margin-bottom: 6vh;
-  }
-  .statement {
-    position: relative;
-    inset: auto;
-  }
-  .onAir i {
-    animation: none;
-  }
-  .rule {
-    background: var(--live);
+  .panel,
+  .plus::before,
+  .plus::after {
+    transition: none;
   }
 }

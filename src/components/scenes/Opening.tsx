@@ -32,7 +32,6 @@ export function Opening() {
       const q = gsap.utils.selector(root);
       const word = q(`.${s.word}`)[0] as HTMLElement;
       const letterO = q(`.${s.o}`)[0] as HTMLElement;
-      const wordmark = document.getElementById("nav-wordmark");
 
       // Punto de entrada: el trazo izquierdo de la O (no su hueco, que es vacío).
       const originOfO = () =>
@@ -49,16 +48,17 @@ export function Opening() {
           .fromTo(word, { clipPath: "inset(0 0 100% 0)", yPercent: 18 }, { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: 1.8 })
           .fromTo(q(`.${s.headline} .line > span`), { yPercent: 110, y: 0 }, { yPercent: 0, duration: 1.4, stagger: 0.12 }, 0.5)
           // Hijos, no contenedores: el scroll anima los contenedores y no deben pisarse.
-          .fromTo(q(`.${s.top} > span, .${s.hint} > span`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 0.9);
+          .fromTo(q(`.${s.hint} > span`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 0.9);
 
         const tl = gsap.timeline({
           defaults: { ease: ease.linear },
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: desktop ? "+=430%" : "+=360%",
+            // Recorrido corto: la apertura no debería pedir más de un par de gestos.
+            end: desktop ? "+=260%" : "+=220%",
             pin: q(`.${s.stage}`)[0],
-            scrub: 1,
+            scrub: 0.6,
             invalidateOnRefresh: true,
             onUpdate: (self) =>
               setScene({ chapter: "home", status: self.progress < 0.4 ? liveStatus.opening : liveStatus.orbit }),
@@ -70,7 +70,7 @@ export function Opening() {
         // letras blancas. force3D: false → transform 2D repintado nítido en cada frame,
         // en vez de una capa GPU gigante que se pixela o se re-rasteriza a los saltos.
         tl.fromTo(
-          [q(`.${s.headline}`), q(`.${s.top}`), q(`.${s.hint}`)],
+          [q(`.${s.headline}`), q(`.${s.hint}`)],
           { autoAlpha: 1, y: 0 },
           { autoAlpha: 0, y: -50, duration: 0.6, immediateRender: false },
           0,
@@ -80,8 +80,7 @@ export function Opening() {
           // Adentro de las letras la foto es índigo; al entrar recupera su color.
           .fromTo(q(`.${s.tint}`), { opacity: 1 }, { opacity: 0, duration: 1.4, ease: ease.soft }, 1.2)
           // La cortina se disuelve (no corta): tapa cualquier resto de letra en los bordes.
-          .to(q(`.${s.wordWrap}`), { autoAlpha: 0, duration: 0.5 }, 2.3)
-          .to(wordmark, { autoAlpha: 1, duration: 0.6 }, 2.8);
+          .to(q(`.${s.wordWrap}`), { autoAlpha: 0, duration: 0.5 }, 2.3);
 
         // — La imagen que llenaba todo se achica: era sólo un medio más.
         tl.fromTo(
@@ -128,13 +127,6 @@ export function Opening() {
   return (
     <section id="home" ref={root} className={s.scene} data-chapter="home">
       <div className={s.stage}>
-        <div className={`eyebrow ${s.top}`}>
-          <span>Agencia de medios</span>
-          <span>
-            {home.years} {home.yearsLabel}
-          </span>
-        </div>
-
         <h1 className={s.wordWrap}>
           <span className="sr-only">Indigo. {home.headline}</span>
           <span

@@ -9,17 +9,6 @@
   overflow: hidden;
 }
 
-.top {
-  position: absolute;
-  top: var(--gutter);
-  left: calc(var(--gutter) + 140px);
-  right: calc(var(--gutter) + 140px);
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  z-index: 4;
-}
-
 /* ——— El nombre como máscara: adentro de INDIGO ya hay campañas moviéndose. ——— */
 .wordWrap {
   position: absolute;
@@ -30,10 +19,14 @@
   z-index: 2;
 }
 
+/* El nombre conserva el corte condensado de la marca: es una máscara, no un título. */
 .word {
   position: relative;
   display: inline-block;
   font-size: 27.5vw;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
   line-height: 0.8;
   padding-top: 0.04em;
   color: transparent;
@@ -150,7 +143,7 @@
 }
 
 .statement > p:first-child {
-  font-size: clamp(40px, 6.4vw, 120px);
+  font-size: clamp(34px, 4.6vw, 88px);
 }
 
 .yearsBlock {
@@ -161,7 +154,7 @@
 }
 
 .years {
-  font-size: clamp(140px, 27vw, 460px);
+  font-size: clamp(120px, 20vw, 360px);
   line-height: 0.78;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--paper);
@@ -237,7 +230,6 @@
     background-clip: border-box;
     -webkit-text-stroke: 0;
   }
-  .top,
   .headline,
   .hint {
     z-index: 7;
@@ -248,11 +240,6 @@
 }
 
 @media (max-width: 899px) {
-  .top {
-    top: calc(var(--gutter) + 44px);
-    left: var(--gutter);
-    right: var(--gutter);
-  }
   .word {
     font-size: 29vw;
   }
@@ -288,7 +275,7 @@
     gap: 6vh;
   }
   .statement > p:first-child {
-    font-size: 11vw;
+    font-size: 9vw;
   }
   .yearsBlock {
     justify-items: start;
@@ -307,7 +294,6 @@
     display: grid;
     gap: 8vh;
   }
-  .top,
   .wordWrap,
   .headline,
   .entry,

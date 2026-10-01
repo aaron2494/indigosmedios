@@ -29,8 +29,11 @@ export const home = {
   ],
   years: 20,
   yearsLabel: "años en el mercado",
-  /** La pieza que se ve al "entrar" por la O. Luego se achica y se vuelve un medio más. */
-  entry: { src: img("entry", 1920, 1200), alt: "Campaña en vía pública", kind: "Vía pública" },
+  /**
+   * La pieza que se ve al "entrar" por la O. Luego se achica y se vuelve un medio más.
+   * TODO: foto linda de CABA (horizontal, ≥1920px). Guardarla en public/fotos/caba.jpg y usar "/fotos/caba.jpg".
+   */
+  entry: { src: img("entry", 1920, 1200), alt: "Buenos Aires", kind: "Buenos Aires" },
   /** Piezas que pasan en profundidad alrededor del nombre. */
   orbit: [
     { src: img("tv", 900, 600), alt: "Integración en televisión", kind: "TV abierta" },
@@ -56,7 +59,7 @@ export const indigo = {
   ],
   closing: ["Un equipo involucrado de principio a fin.", "Relaciones construidas a largo plazo."],
   team: [
-    { name: "María José Ripa", src: img("mjr", 700, 900) },
+    { name: "Majo Ripa", src: img("mjr", 700, 900) },
     { name: "Martina López Adam", src: img("mla", 700, 900) },
     { name: "Luna Valbuena", src: img("lv", 700, 900) },
   ],
@@ -75,6 +78,19 @@ export const experiencias = {
     { src: img("x7", 1000, 1300), alt: "Campaña 7", size: "tall" },
     { src: img("x8", 1920, 1200), alt: "Campaña 8", size: "final" },
   ] as const,
+  /**
+   * Home: cada experiencia con su título; las fotos de cada una se van turnando solas.
+   * TODO: reemplazar marca, medio y fotos por las campañas reales de Indigo.
+   */
+  items: [
+    { title: "Marca 01", kind: "Vía pública", images: [img("e1a", 1200, 900), img("e1b", 1200, 900), img("e1c", 1200, 900)] },
+    { title: "Marca 02", kind: "TV abierta", images: [img("e2a", 900, 1100), img("e2b", 900, 1100), img("e2c", 900, 1100)] },
+    { title: "Marca 03", kind: "Activación", images: [img("e3a", 900, 1100), img("e3b", 900, 1100), img("e3c", 900, 1100)] },
+    { title: "Marca 04", kind: "Streaming", images: [img("e4a", 1200, 900), img("e4b", 1200, 900), img("e4c", 1200, 900)] },
+    { title: "Marca 05", kind: "Evento", images: [img("e5a", 1200, 900), img("e5b", 1200, 900), img("e5c", 1200, 900)] },
+    { title: "Marca 06", kind: "Pantallas", images: [img("e6a", 900, 1100), img("e6b", 900, 1100), img("e6c", 900, 1100)] },
+    { title: "Marca 07", kind: "Radio", images: [img("e7a", 1200, 900), img("e7b", 1200, 900), img("e7c", 1200, 900)] },
+  ],
 };
 
 export const servicios = {
@@ -128,14 +144,20 @@ export const servicios = {
   ],
 };
 
+const whatsapp = { label: "WhatsApp", href: "https://wa.me/5491138231600", display: "11 3823-1600" };
+const mails = [
+  { label: "Mail", name: "Luna", href: "mailto:luna.valbuena@indigomedios.com", display: "luna.valbuena@indigomedios.com" },
+  { label: "Mail", name: "Martina", href: "mailto:martinalopezadam@indigomedios.com", display: "martinalopezadam@indigomedios.com" },
+];
+
 export const contacto = {
   question: ["¿Pensamos tu", "próxima campaña?"],
-  // TODO: reemplazar por los datos reales de Indigo.
-  whatsapp: { label: "WhatsApp", href: "https://wa.me/5491100000000", display: "+54 9 11 0000 0000" },
-  mail: { label: "Mail", href: "mailto:hola@indigomedios.com", display: "hola@indigomedios.com" },
+  whatsapp,
+  /** Las demos 2 y 3 muestran un solo mail. */
+  mail: mails[0],
+  mails,
   city: "Buenos Aires",
   timeZone: "America/Argentina/Buenos_Aires",
-  gather: [img("c1", 500, 600), img("c2", 500, 600), img("c3", 500, 600), img("c4", 500, 600), img("c5", 500, 600)],
 };
 
 /** Lo que "está haciendo" el equipo en cada acto. Alimenta el indicador vivo. */

@@ -5,8 +5,9 @@ import { gsap } from "@/animation/gsap";
 import s from "./Cursor.module.css";
 
 /**
- * Cursor que dice qué se puede hacer con lo que hay debajo.
- * Cualquier elemento con `data-cursor="Texto"` lo transforma.
+ * El cursor es el isotipo de Indigo. Sigue al puntero sin demora (un cursor que
+ * "llega tarde" se siente lento) y dice qué se puede hacer con lo que hay debajo:
+ * cualquier elemento con `data-cursor="Texto"` le suma esa etiqueta.
  * Sólo existe con puntero fino: en touch no tiene sentido.
  */
 export function Cursor() {
@@ -19,20 +20,22 @@ export function Cursor() {
     if (!fine) return;
     setEnabled(true);
     document.documentElement.classList.add("has-cursor");
+  }, []);
 
+  useEffect(() => {
+    if (!enabled) return;
     const el = ref.current!;
-    const x = gsap.quickTo(el, "x", { duration: 0.55, ease: "power3.out" });
-    const y = gsap.quickTo(el, "y", { duration: 0.55, ease: "power3.out" });
+    const x = gsap.quickSetter(el, "x", "px");
+    const y = gsap.quickSetter(el, "y", "px");
 
     const move = (e: PointerEvent) => {
       x(e.clientX);
       y(e.clientY);
       const target = (e.target as Element | null)?.closest<HTMLElement>("[data-cursor], a, button");
-      const next = target?.dataset.cursor ?? (target ? "·" : "");
-      setLabel(next);
+      setLabel(target?.dataset.cursor ?? (target ? "·" : ""));
     };
-    const leave = () => gsap.to(el, { autoAlpha: 0, duration: 0.3 });
-    const enter = () => gsap.to(el, { autoAlpha: 1, duration: 0.3 });
+    const leave = () => gsap.to(el, { autoAlpha: 0, duration: 0.2 });
+    const enter = () => gsap.to(el, { autoAlpha: 1, duration: 0.2 });
 
     window.addEventListener("pointermove", move);
     document.addEventListener("pointerleave", leave);
@@ -43,13 +46,15 @@ export function Cursor() {
       document.removeEventListener("pointerenter", enter);
       document.documentElement.classList.remove("has-cursor");
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return <div ref={ref} hidden />;
 
   const state = label === "" ? "" : label === "·" ? s.link : s.labeled;
   return (
     <div ref={ref} className={`${s.cursor} ${state}`} aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={s.mark} src="/brand/indigo-isotipo.svg" alt="" draggable={false} />
       <span className={s.text}>{label.length > 1 ? label : ""}</span>
     </div>
   );

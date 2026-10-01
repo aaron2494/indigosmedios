@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Serif } from "next/font/google";
+import { Archivo, Instrument_Serif, Newsreader } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -17,6 +17,14 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
+/** Itálica de la home: cursiva, pero más calma que la Instrument. */
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "INDIGO — Medios pensados para tu marca",
   description:
@@ -29,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${archivo.variable} ${instrument.variable}`}>
+    <html lang="es" className={`${archivo.variable} ${instrument.variable} ${newsreader.variable}`}>
       <body>{children}</body>
     </html>
   );

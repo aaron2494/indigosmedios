@@ -19,7 +19,14 @@
   transition:
     background 0.4s var(--ease-inertia),
     color 0.4s var(--ease-inertia),
-    transform 0.4s var(--ease-inertia);
+    transform 0.4s var(--ease-inertia),
+    opacity 0.4s var(--ease-inertia);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
 }
 
 .root:hover,

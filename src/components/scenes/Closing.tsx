@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, useGSAP, ease, media } from "@/animation/gsap";
 import { trackScene } from "@/animation/track";
 import { requestRefresh } from "@/animation/refresh";
@@ -15,7 +15,20 @@ import s from "./Closing.module.css";
  */
 export function Closing() {
   const root = useRef<HTMLElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const time = useClock(contacto.timeZone);
+
+  // El anillo se mide con lo que contiene: su diámetro es la diagonal del contenido,
+  // así ningún botón lo corta, sea cual sea el ancho de pantalla.
+  useEffect(() => {
+    const el = content.current!;
+    const ro = new ResizeObserver(() => {
+      const d = Math.hypot(el.offsetWidth, el.offsetHeight) + 64;
+      el.style.setProperty("--ring", `${Math.round(d)}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -42,9 +55,9 @@ export function Closing() {
 
   return (
     <section id="contacto" ref={root} className={s.scene} data-chapter="contacto">
-      <span className={s.ring} aria-hidden />
+      <div ref={content} className={s.content}>
+        <span className={s.ring} aria-hidden />
 
-      <div className={s.content}>
         <h2 className={`serif ${s.question}`}>
           {contacto.question.map((l) => (
             <span className="line" key={l}>

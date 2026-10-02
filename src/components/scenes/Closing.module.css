@@ -8,14 +8,18 @@
   overflow: clip;
 }
 
-/* La O: el mismo gesto de la apertura, ahora como un anillo violeta que contiene todo. */
+/*
+ * La O: el mismo gesto de la apertura, ahora como un anillo violeta que contiene todo.
+ * --ring lo calcula Closing.tsx (diagonal del contenido): nunca corta a los botones.
+ */
 .ring {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(110vh, 92vw);
+  z-index: -1;
+  width: var(--ring, 900px);
   aspect-ratio: 1;
-  margin: calc(min(110vh, 92vw) / -2) 0 0 calc(min(110vh, 92vw) / -2);
+  margin: calc(var(--ring, 900px) / -2) 0 0 calc(var(--ring, 900px) / -2);
   border-radius: 50%;
   border: 1px solid color-mix(in oklab, var(--violet) 70%, transparent);
   background: radial-gradient(closest-side, color-mix(in oklab, var(--violet) 24%, transparent), transparent);
@@ -25,29 +29,30 @@
 .content {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   display: grid;
   justify-items: center;
-  gap: 6vh;
+  gap: 5vh;
   text-align: center;
 }
 
 .question {
-  font-size: clamp(40px, 5.6vw, 104px);
+  font-size: clamp(38px, 4.6vw, 84px);
   line-height: 1;
 }
 
 .channels {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  gap: clamp(12px, 1vw, 24px);
+  gap: 10px;
 }
 
 .channel {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 20px 14px;
+  gap: 12px;
+  padding: 11px 14px 10px;
   border: 1px solid color-mix(in oklab, var(--paper) 25%, transparent);
   text-align: left;
   overflow: hidden;
@@ -87,8 +92,8 @@
 }
 
 .icon {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   flex: none;
 }
 
@@ -98,17 +103,17 @@
 }
 
 .channelText :global(.display) {
-  font-size: clamp(24px, 2.2vw, 38px);
+  font-size: clamp(18px, 1.4vw, 24px);
 }
 
 .detail {
-  font-size: 13px;
+  font-size: 12px;
   opacity: 0.75;
 }
 
 .arrow {
-  font-size: 22px;
-  margin-left: 8px;
+  font-size: 18px;
+  margin-left: 4px;
   transition: transform 0.6s var(--ease-inertia);
 }
 

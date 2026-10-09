@@ -4,9 +4,14 @@
   --ink-2: #16143d;
   --paper: #eee8dc;
   --paper-2: #e2dac9;
-  --signal: #5a4dff;
-  /* El violeta de Indigo: acento de marca y color de "lo que está vivo" (antes era rojo). */
-  --violet: #8a4dff;
+  /* El color de Indigo, exacto: Pantone 2736 C. Para fondos y rellenos de marca, y texto sobre papel. */
+  --indigo: #1e22aa;
+  --signal: var(--indigo);
+  /*
+   * Acento de texto sobre noche: el mismo matiz, aclarado. El 2736 C sobre --ink no llega a 2:1;
+   * éste pasa AA (≈5.8:1). En secciones de papel se redefine a --indigo.
+   */
+  --violet: #7a7eff;
   --live: var(--violet);
   --fg: var(--paper);
   --muted: color-mix(in oklab, var(--paper) 55%, transparent);

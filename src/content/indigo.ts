@@ -21,7 +21,6 @@ export type MediaItem = { src: string; alt: string; kind: string };
 
 export const home = {
   headline: "Medios pensados para tu marca.",
-  pillars: ["Estrategia.", "Medios.", "Negociación.", "Seguimiento."],
   statement: [
     "Todo lo que una campaña",
     "necesita para funcionar,",
@@ -65,31 +64,19 @@ export const indigo = {
   ],
 };
 
-/** Sólo imágenes. Los tamaños arman el ritmo del montaje (no es una grilla). */
 export const experiencias = {
   title: "Marcas que confían en Indigo",
-  frames: [
-    { src: img("x1", 1000, 1300), alt: "Campaña 1", size: "tall" },
-    { src: img("x2", 1400, 900), alt: "Campaña 2", size: "wide" },
-    { src: img("x3", 900, 900), alt: "Campaña 3", size: "small" },
-    { src: img("x4", 1000, 1400), alt: "Campaña 4", size: "tall" },
-    { src: img("x5", 1500, 950), alt: "Campaña 5", size: "wide" },
-    { src: img("x6", 800, 1000), alt: "Campaña 6", size: "small" },
-    { src: img("x7", 1000, 1300), alt: "Campaña 7", size: "tall" },
-    { src: img("x8", 1920, 1200), alt: "Campaña 8", size: "final" },
-  ] as const,
   /**
-   * Home: cada experiencia con su título; las fotos de cada una se van turnando solas.
-   * TODO: reemplazar marca, medio y fotos por las campañas reales de Indigo.
+   * Una pantalla por medio: sólo la foto y el formato, sin el nombre de la marca.
+   * Las fotos de cada una se van turnando solas.
+   * TODO: reemplazar por las fotos reales de Indigo (vienen en carpetas por medio).
    */
   items: [
-    { title: "Marca 01", kind: "Vía pública", images: [img("e1a", 1200, 900), img("e1b", 1200, 900), img("e1c", 1200, 900)] },
-    { title: "Marca 02", kind: "TV abierta", images: [img("e2a", 900, 1100), img("e2b", 900, 1100), img("e2c", 900, 1100)] },
-    { title: "Marca 03", kind: "Activación", images: [img("e3a", 900, 1100), img("e3b", 900, 1100), img("e3c", 900, 1100)] },
-    { title: "Marca 04", kind: "Streaming", images: [img("e4a", 1200, 900), img("e4b", 1200, 900), img("e4c", 1200, 900)] },
-    { title: "Marca 05", kind: "Evento", images: [img("e5a", 1200, 900), img("e5b", 1200, 900), img("e5c", 1200, 900)] },
-    { title: "Marca 06", kind: "Pantallas", images: [img("e6a", 900, 1100), img("e6b", 900, 1100), img("e6c", 900, 1100)] },
-    { title: "Marca 07", kind: "Radio", images: [img("e7a", 1200, 900), img("e7b", 1200, 900), img("e7c", 1200, 900)] },
+    { kind: "TV abierta", images: [img("e2a", 900, 1100), img("e2b", 900, 1100), img("e2c", 900, 1100)] },
+    { kind: "Activación", images: [img("e3a", 900, 1100), img("e3b", 900, 1100), img("e3c", 900, 1100)] },
+    { kind: "Radio", images: [img("e7a", 1200, 900), img("e7b", 1200, 900), img("e7c", 1200, 900)] },
+    { kind: "Streaming", images: [img("e4a", 1200, 900), img("e4b", 1200, 900), img("e4c", 1200, 900)] },
+    { kind: "Vía pública", images: [img("e1a", 1200, 900), img("e1b", 1200, 900), img("e1c", 1200, 900)] },
   ],
 };
 
@@ -107,7 +94,7 @@ export const servicios = {
       title: "Estrategia y planificación a medida",
       body: [
         "Analizamos la marca, sus objetivos y su audiencia.",
-        "A partir de ahí, armamos la estrategia de medios y buscamos las combinaciones que mejor tengan sentido para cada campaña.",
+        "A partir de ahí, armamos la estrategia de medios y buscamos las combinaciones que mejor representen a cada campaña.",
       ],
       images: [img("s1a", 800, 1000), img("s1b", 700, 500)],
     },
@@ -136,16 +123,17 @@ export const servicios = {
       word: "Seguimiento",
       title: "Implementación y seguimiento",
       body: [
-        "Controlamos la pauta de forma continua y ajustamos cada campaña sobre la marcha. No la dejamos correr sola.",
-        "Al finalizar, compartimos un resumen con lo aprendido para tenerlo en cuenta en la próxima.",
+        "Desde un inicio controlamos la pauta de forma continua, ajustando en caso de ser necesario. No la dejamos correr sola.",
+        "Al finalizar, compartimos un reporte con el análisis de la campaña. En función del resultado, establecemos acciones futuras.",
       ],
       images: [img("s4a", 800, 1000), img("s4b", 700, 500)],
     },
   ],
 };
 
-const whatsapp = { label: "WhatsApp", href: "https://wa.me/5491138231600", display: "11 3823-1600" };
+const whatsapp = { label: "WhatsApp", href: "https://wa.me/5491166231005", display: "11 6623-1005" };
 const mails = [
+  { label: "Mail", name: "Majo", href: "mailto:mjripa@indigomedios.com", display: "mjripa@indigomedios.com" },
   { label: "Mail", name: "Luna", href: "mailto:luna.valbuena@indigomedios.com", display: "luna.valbuena@indigomedios.com" },
   { label: "Mail", name: "Martina", href: "mailto:martinalopezadam@indigomedios.com", display: "martinalopezadam@indigomedios.com" },
 ];
@@ -153,8 +141,6 @@ const mails = [
 export const contacto = {
   question: ["¿Pensamos tu", "próxima campaña?"],
   whatsapp,
-  /** Las demos 2 y 3 muestran un solo mail. */
-  mail: mails[0],
   mails,
   city: "Buenos Aires",
   timeZone: "America/Argentina/Buenos_Aires",

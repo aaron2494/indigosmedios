@@ -6,6 +6,8 @@
   gap: 5vw;
   min-height: 90svh;
   padding: 10vh calc(var(--gutter) + 150px) 14vh var(--gutter);
+  /* Sobre papel, el acento es el 2736 C exacto. */
+  --violet: var(--indigo);
   background: var(--paper);
   color: var(--ink);
   overflow: clip;

@@ -4,6 +4,8 @@
 }
 
 .paper {
+  /* Sobre papel, el acento es el 2736 C exacto. */
+  --violet: var(--indigo);
   background: var(--paper);
   color: var(--ink);
   padding: 0 calc(var(--gutter) + 150px) 0 var(--gutter);

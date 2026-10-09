@@ -1,6 +1,6 @@
 /*
  * Sólido, sin blend: se lee igual sobre noche, papel o fotografía.
- * El violeta de Indigo, oscurecido lo justo para que el texto claro tenga contraste.
+ * El color de Indigo (2736 C): el texto claro encima pasa AA de sobra.
  */
 .root {
   position: fixed;
@@ -12,7 +12,7 @@
   gap: 10px;
   padding: 10px 16px 10px 12px;
   color: var(--paper);
-  background: color-mix(in oklab, var(--violet) 78%, var(--ink));
+  background: var(--indigo);
   border: 1px solid color-mix(in oklab, var(--paper) 30%, transparent);
   border-radius: 999px;
   box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.55);

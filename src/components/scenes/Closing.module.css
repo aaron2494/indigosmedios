@@ -62,9 +62,11 @@
     border-color 0.6s var(--ease-inertia);
 }
 
-/* WhatsApp es el gesto principal: va en violeta. */
+/* WhatsApp es el gesto principal: arriba, solo en su fila, en el color de Indigo. */
 .primary {
-  background: color-mix(in oklab, var(--violet) 78%, var(--ink));
+  grid-column: 1 / -1;
+  justify-self: center;
+  background: var(--indigo);
   border-color: transparent;
 }
 
@@ -141,6 +143,9 @@
   .channels {
     grid-template-columns: 1fr;
     width: min(100%, 460px);
+  }
+  .primary {
+    justify-self: stretch;
   }
 }
 

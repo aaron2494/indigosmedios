@@ -11,12 +11,12 @@ const items = experiencias.items;
 /** Cada cuánto cambia una pantalla (una por vez, nunca todas juntas). */
 const STEP_MS = 1300;
 /** Orden de cambio: salteado, para que el movimiento recorra toda la pared. */
-const ORDER = [0, 3, 5, 1, 6, 2, 4];
+const ORDER = [0, 3, 1, 4, 2];
 
 /**
- * ACTO 3 — Marcas que confían en Indigo. La base es el "Al aire" de la Demo 2:
- * una pared de pantallas encendidas, cada una con su título. Las fotos se mueven y
- * se van turnando solas, sin necesidad de scrollear: las campañas están sucediendo.
+ * ACTO 3 — Marcas que confían en Indigo. Una pared de pantallas encendidas, una por
+ * medio: sólo la foto y el formato. Las fotos se mueven y se van turnando solas,
+ * sin necesidad de scrollear: las campañas están sucediendo.
  */
 export function Experiences() {
   const root = useRef<HTMLElement>(null);
@@ -81,20 +81,17 @@ export function Experiences() {
       <header className={s.header}>
         <p className={`eyebrow ${s.kicker}`}>03 — Experiencias</p>
         <h2 className={`serif ${s.title}`}>{experiencias.title}</h2>
-        <p className={`eyebrow ${s.live}`}>
-          <i aria-hidden /> {items.length} campañas al aire
-        </p>
       </header>
 
       <ul className={s.wall}>
         {items.map((item, i) => (
-          <li key={item.title} className={s.screen} data-cursor="Ver">
+          <li key={item.kind} className={s.screen}>
             {item.images.map((src, j) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={src}
                 src={src}
-                alt={j === shown[i] ? `${item.title} — ${item.kind}` : ""}
+                alt={j === shown[i] ? `Campaña en ${item.kind.toLowerCase()}` : ""}
                 className={j === shown[i] ? s.on : ""}
                 loading="lazy"
                 decoding="async"
@@ -104,7 +101,6 @@ export function Experiences() {
             <span className={`eyebrow ${s.kind}`}>
               <i aria-hidden /> {item.kind}
             </span>
-            <h3 className={`display ${s.name}`}>{item.title}</h3>
           </li>
         ))}
       </ul>

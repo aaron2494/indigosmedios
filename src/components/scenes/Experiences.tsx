@@ -9,9 +9,12 @@ import s from "./Experiences.module.css";
 
 const items = experiencias.items;
 /** Cada cuánto cambia una pantalla (una por vez, nunca todas juntas). */
-const STEP_MS = 1300;
-/** Orden de cambio: salteado, para que el movimiento recorra toda la pared. */
-const ORDER = [0, 3, 1, 4, 2];
+const STEP_MS = 900;
+/**
+ * Orden de cambio: salteado, para que el movimiento recorra toda la pared.
+ * Las pantallas con una sola foto no tienen turno: no gastan un paso sin cambio.
+ */
+const ORDER = [0, 3, 1, 4, 2].filter((i) => items[i].images.length > 1);
 
 /**
  * Sólo se montan la foto anterior (para el fundido), la actual y la siguiente

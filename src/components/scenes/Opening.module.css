@@ -79,10 +79,15 @@
 }
 
 /* Tinte índigo de la foto mientras se la ve a través de las letras. */
+/*
+ * Tinte de la foto dentro de las letras. No es --signal: el 2736 C en multiply apaga la foto
+ * hasta el tono de la cortina y el nombre deja de leerse. Mismo matiz, llevado a azul pleno.
+ */
 .tint {
+  --tint: #585dff;
   position: absolute;
   inset: 0;
-  background: var(--signal);
+  background: var(--tint);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -245,7 +250,7 @@
   }
   /* En vertical las letras caen sobre la zona más oscura de la foto: tinte más claro. */
   .tint {
-    background: color-mix(in oklab, var(--signal) 60%, white);
+    background: color-mix(in oklab, var(--tint) 60%, white);
   }
   .headline {
     bottom: 18vh;

@@ -67,7 +67,7 @@ export function SiteNav() {
       <header className={s.bar}>
         <button className={s.logo} onClick={() => go("home")} aria-label="Indigo — volver al inicio">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/indigo-logo.svg" alt="Indigo" />
+          <img src="/brand/indigo-logo.png" alt="Índigo Medios" />
         </button>
 
         <nav className={s.menu} aria-label="Secciones">

@@ -145,7 +145,7 @@ export function Opening() {
         </p>
 
         <div className={s.entry}>
-          <Media src={home.entry.src} alt={home.entry.alt} tone="raw" eager className={s.entryMedia} />
+          <Media src={home.entry.src} srcSet={home.entry.srcSet} alt={home.entry.alt} tone="raw" eager className={s.entryMedia} />
           <span className={s.tint} aria-hidden />
           <span className={`eyebrow ${s.entryLabel}`}>
             <i aria-hidden /> {home.entry.kind}

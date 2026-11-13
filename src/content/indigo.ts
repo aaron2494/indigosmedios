@@ -1,11 +1,11 @@
 /**
- * Única fuente de verdad del contenido de la demo.
- * Las imágenes son placeholders (picsum) — reemplazar por material real de campañas
- * manteniendo el mismo `kind`, que es lo que le da sentido narrativo a cada pieza.
+ * Única fuente de verdad del contenido de la web.
+ * Las fotos viven en public/fotos, ya optimizadas (WebP).
  */
 
-const img = (seed: string, w = 1200, h = 1500) =>
-  `https://picsum.photos/seed/indigo-${seed}/${w}/${h}`;
+/** Fotos de campañas por medio: public/fotos/experiencias/<medio>-NN.webp. */
+const campaign = (kind: string, ...n: number[]) =>
+  n.map((i) => `/fotos/experiencias/${kind}-${String(i).padStart(2, "0")}.webp`);
 
 export type Chapter = "home" | "indigo" | "experiencias" | "servicios" | "contacto";
 
@@ -30,18 +30,21 @@ export const home = {
   yearsLabel: "años en el mercado",
   /**
    * La pieza que se ve al "entrar" por la O. Luego se achica y se vuelve un medio más.
-   * TODO: foto linda de CABA (horizontal, ≥1920px). Guardarla en public/fotos/caba.jpg y usar "/fotos/caba.jpg".
+   * Dos tamaños: el navegador elige según el ancho de pantalla.
    */
-  entry: { src: img("entry", 1920, 1200), alt: "Buenos Aires", kind: "Buenos Aires" },
-  /** Piezas que pasan en profundidad alrededor del nombre. */
+  entry: {
+    src: "/fotos/portada.webp",
+    srcSet: "/fotos/portada-1280.webp 1280w, /fotos/portada.webp 2000w",
+    alt: "Calle arbolada de Buenos Aires",
+    kind: "Buenos Aires",
+  },
+  /** Piezas que pasan en profundidad alrededor del nombre: los cinco medios de Indigo. */
   orbit: [
-    { src: img("tv", 900, 600), alt: "Integración en televisión", kind: "TV abierta" },
-    { src: img("dooh", 700, 1000), alt: "Pantalla digital urbana", kind: "Pantallas" },
-    { src: img("stream", 900, 560), alt: "Contenido en streaming", kind: "Streaming" },
-    { src: img("radio", 700, 800), alt: "Estudio de radio", kind: "Radio" },
-    { src: img("activ", 800, 1000), alt: "Activación de marca", kind: "Activación" },
-    { src: img("prog", 1000, 640), alt: "Programa en vivo", kind: "Programación" },
-    { src: img("event", 760, 900), alt: "Evento especial", kind: "Evento" },
+    { src: campaign("tv-abierta", 13)[0], alt: "Acción de marca en TV abierta", kind: "TV abierta" },
+    { src: campaign("activacion", 4)[0], alt: "Activación de marca", kind: "Activación" },
+    { src: campaign("streaming", 4)[0], alt: "Integración en streaming", kind: "Streaming" },
+    { src: campaign("radio", 2)[0], alt: "Estudio de radio con marca", kind: "Radio" },
+    { src: campaign("via-publica", 1)[0], alt: "Campaña en vía pública", kind: "Vía pública" },
   ] satisfies MediaItem[],
 };
 
@@ -51,16 +54,16 @@ export const indigo = {
     "Conocemos las marcas con las que trabajamos. Entendemos sus objetivos, sus desafíos y su contexto, y pensamos los medios en función de eso.",
   noFormula: "No trabajamos con fórmulas cerradas.",
   verbs: [
-    { word: "Planificamos.", src: img("plan", 1000, 1250), alt: "Equipo planificando" },
-    { word: "Negociamos.", src: img("nego", 1000, 1250), alt: "Reunión con medios" },
-    { word: "Gestionamos.", src: img("gest", 1000, 1250), alt: "Gestión de pauta" },
-    { word: "Ajustamos.", src: img("ajus", 1000, 1250), alt: "Seguimiento de campaña" },
+    { word: "Planificamos." },
+    { word: "Negociamos." },
+    { word: "Gestionamos." },
+    { word: "Ajustamos." },
   ],
   closing: ["Un equipo involucrado de principio a fin.", "Relaciones construidas a largo plazo."],
   team: [
-    { name: "Majo Ripa", src: img("mjr", 700, 900) },
-    { name: "Martina López Adam", src: img("mla", 700, 900) },
-    { name: "Luna Valbuena", src: img("lv", 700, 900) },
+    { name: "Majo Ripa", src: "/fotos/equipo/majo.webp" },
+    { name: "Martina López Adam", src: "/fotos/equipo/martina.webp" },
+    { name: "Luna Valbuena", src: "/fotos/equipo/luna.webp" },
   ],
 };
 
@@ -68,15 +71,14 @@ export const experiencias = {
   title: "Marcas que confían en Indigo",
   /**
    * Una pantalla por medio: sólo la foto y el formato, sin el nombre de la marca.
-   * Las fotos de cada una se van turnando solas.
-   * TODO: reemplazar por las fotos reales de Indigo (vienen en carpetas por medio).
+   * Las fotos de cada una se van turnando solas; la primera es la que se ve al llegar.
    */
   items: [
-    { kind: "TV abierta", images: [img("e2a", 900, 1100), img("e2b", 900, 1100), img("e2c", 900, 1100)] },
-    { kind: "Activación", images: [img("e3a", 900, 1100), img("e3b", 900, 1100), img("e3c", 900, 1100)] },
-    { kind: "Radio", images: [img("e7a", 1200, 900), img("e7b", 1200, 900), img("e7c", 1200, 900)] },
-    { kind: "Streaming", images: [img("e4a", 1200, 900), img("e4b", 1200, 900), img("e4c", 1200, 900)] },
-    { kind: "Vía pública", images: [img("e1a", 1200, 900), img("e1b", 1200, 900), img("e1c", 1200, 900)] },
+    { kind: "TV abierta", images: campaign("tv-abierta", 13, 6, 11, 2, 15, 12, 4, 8, 14, 9, 7, 16, 3, 5, 10, 1) },
+    { kind: "Streaming", images: campaign("streaming", 4, 7, 3, 8, 6, 10, 5, 2, 9, 1) },
+    { kind: "Activación", images: campaign("activacion", 2, 4, 1, 3) },
+    { kind: "Radio", images: campaign("radio", 2, 1, 3, 4) },
+    { kind: "Vía pública", images: campaign("via-publica", 1) },
   ],
 };
 
@@ -96,7 +98,6 @@ export const servicios = {
         "Analizamos la marca, sus objetivos y su audiencia.",
         "A partir de ahí, armamos la estrategia de medios y buscamos las combinaciones que mejor representen a cada campaña.",
       ],
-      images: [img("s1a", 800, 1000), img("s1b", 700, 500)],
     },
     {
       moment: "antes",
@@ -106,7 +107,6 @@ export const servicios = {
         "Conocemos los medios y construimos relaciones con ellos hace más de 20 años. Eso nos permite ir más allá de una tarifa.",
         "Buscamos el espacio, el formato y la oportunidad que mejor se adapten a cada inversión.",
       ],
-      images: [img("s2a", 800, 1000), img("s2b", 700, 500)],
     },
     {
       moment: "durante",
@@ -116,7 +116,6 @@ export const servicios = {
         "Desarrollamos formatos creativos, contenidos no tradicionales y activaciones a medida.",
         "Desde integraciones dentro de la programación hasta la organización de eventos cuando la estrategia lo requiere.",
       ],
-      images: [img("s3a", 800, 1000), img("s3b", 700, 500)],
     },
     {
       moment: "durante",
@@ -126,7 +125,6 @@ export const servicios = {
         "Desde un inicio controlamos la pauta de forma continua, ajustando en caso de ser necesario. No la dejamos correr sola.",
         "Al finalizar, compartimos un reporte con el análisis de la campaña. En función del resultado, establecemos acciones futuras.",
       ],
-      images: [img("s4a", 800, 1000), img("s4b", 700, 500)],
     },
   ],
 };

@@ -42,21 +42,25 @@
   }
 }
 
-/* ——— La pared: 4 × 3, planos grandes y chicos, sin huecos. Vía pública (5) es el más chico. ——— */
+/*
+ * ——— La pared: dos filas, sin huecos. El material es casi todo horizontal (capturas 16:9),
+ * así que ninguna pantalla es vertical. TV y Streaming arriba; abajo Activación, Radio
+ * y Vía pública, que es la más chica.
+ */
 .wall {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1.5fr 1fr;
   gap: 10px;
   height: min(72svh, 62vw);
 }
 
-.wall li:nth-child(1) { grid-area: 1 / 1 / 3 / 3; }
-.wall li:nth-child(2) { grid-area: 1 / 3 / 3 / 4; }
-.wall li:nth-child(3) { grid-area: 1 / 4 / 3 / 5; }
-.wall li:nth-child(4) { grid-area: 3 / 1 / 4 / 4; }
-.wall li:nth-child(5) { grid-area: 3 / 4 / 4 / 5; }
+.wall li:nth-child(1) { grid-column: 1 / 8; }
+.wall li:nth-child(2) { grid-column: 8 / 13; }
+.wall li:nth-child(3) { grid-column: 1 / 6; }
+.wall li:nth-child(4) { grid-column: 6 / 10; }
+.wall li:nth-child(5) { grid-column: 10 / 13; }
 
 .screen {
   position: relative;
@@ -135,7 +139,7 @@
     gap: 6px;
   }
   .wall li:nth-child(n) {
-    grid-area: auto;
+    grid-column: auto;
   }
   .wall li:nth-child(1) {
     grid-column: span 2;

@@ -14,6 +14,12 @@ const STEP_MS = 1300;
 const ORDER = [0, 3, 1, 4, 2];
 
 /**
+ * Sólo se montan la foto anterior (para el fundido), la actual y la siguiente
+ * (precargada): una pantalla puede tener muchas fotos sin cargarlas todas.
+ */
+const around = (n: number, at: number) => [...new Set([(at - 1 + n) % n, at, (at + 1) % n])];
+
+/**
  * ACTO 3 — Marcas que confían en Indigo. Una pared de pantallas encendidas, una por
  * medio: sólo la foto y el formato. Las fotos se mueven y se van turnando solas,
  * sin necesidad de scrollear: las campañas están sucediendo.
@@ -86,11 +92,11 @@ export function Experiences() {
       <ul className={s.wall}>
         {items.map((item, i) => (
           <li key={item.kind} className={s.screen}>
-            {item.images.map((src, j) => (
+            {around(item.images.length, shown[i]).map((j) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                key={src}
-                src={src}
+                key={item.images[j]}
+                src={item.images[j]}
                 alt={j === shown[i] ? `Campaña en ${item.kind.toLowerCase()}` : ""}
                 className={j === shown[i] ? s.on : ""}
                 loading="lazy"

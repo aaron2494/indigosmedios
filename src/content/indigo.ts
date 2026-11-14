@@ -60,10 +60,11 @@ export const indigo = {
     { word: "Ajustamos." },
   ],
   closing: ["Un equipo involucrado de principio a fin.", "Relaciones construidas a largo plazo."],
+  /** Cada una en blanco y negro; al pasar el mouse o tocar la foto, pasa a color. */
   team: [
-    { name: "Majo Ripa", src: "/fotos/equipo/majo.webp" },
-    { name: "Martina López Adam", src: "/fotos/equipo/martina.webp" },
-    { name: "Luna Valbuena", src: "/fotos/equipo/luna.webp" },
+    { name: "Majo Ripa", bw: "/fotos/equipo/majo-bn.webp", color: "/fotos/equipo/majo-color.webp" },
+    { name: "Martina López Adam", bw: "/fotos/equipo/martina-bn.webp", color: "/fotos/equipo/martina-color.webp" },
+    { name: "Luna Valbuena", bw: "/fotos/equipo/luna-bn.webp", color: "/fotos/equipo/luna-color.webp" },
   ],
 };
 

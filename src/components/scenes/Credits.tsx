@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, ease, media } from "@/animation/gsap";
 import { trackScene } from "@/animation/track";
 import { requestRefresh } from "@/animation/refresh";
@@ -9,10 +9,20 @@ import s from "./Credits.module.css";
 
 /**
  * El equipo, como en la Demo 2: no títulos gigantes ni cards, sino fotos pegadas
- * sobre la mesa de trabajo, firmadas por cada una.
+ * sobre la mesa de trabajo, firmadas por cada una. En blanco y negro: al pasar
+ * el mouse o tocarlas, pasan a color.
  */
 export function Credits() {
   const root = useRef<HTMLElement>(null);
+  /** Fotos que alguien tocó: quedan en color hasta que las vuelva a tocar. */
+  const [inColor, setInColor] = useState<Set<string>>(() => new Set());
+  const toggle = (name: string) =>
+    setInColor((prev) => {
+      const next = new Set(prev);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+      return next;
+    });
 
   useGSAP(
     () => {
@@ -55,15 +65,26 @@ export function Credits() {
       </div>
 
       <ul className={s.members}>
-        {indigo.team.map((m) => (
-          <li key={m.name} className={s.member} data-cursor={`Hola, ${m.name.split(" ")[0]}`}>
-            <figure className={s.photo}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.src} alt={`Retrato de ${m.name}`} loading="lazy" decoding="async" />
-            </figure>
-            <p className={`serif ${s.name}`}>— {m.name}</p>
-          </li>
-        ))}
+        {indigo.team.map((m) => {
+          const color = inColor.has(m.name);
+          return (
+            <li key={m.name} className={s.member} data-cursor={`Hola, ${m.name.split(" ")[0]}`}>
+              <button
+                type="button"
+                className={`${s.photo} ${color ? s.isColor : ""}`}
+                aria-pressed={color}
+                aria-label={`Ver a ${m.name} en color`}
+                onClick={() => toggle(m.name)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={m.bw} alt={`Retrato de ${m.name}`} loading="lazy" decoding="async" draggable={false} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={m.color} alt="" aria-hidden className={s.color} loading="lazy" decoding="async" draggable={false} />
+              </button>
+              <p className={`serif ${s.name}`}>— {m.name}</p>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

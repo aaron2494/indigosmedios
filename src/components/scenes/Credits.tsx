@@ -9,8 +9,8 @@ import s from "./Credits.module.css";
 
 /**
  * El equipo, como en la Demo 2: no títulos gigantes ni cards, sino fotos pegadas
- * sobre la mesa de trabajo, firmadas por cada una. En blanco y negro: al pasar
- * el mouse o tocarlas, pasan a color.
+ * sobre la mesa de trabajo, firmadas por cada una. La que tiene versión en
+ * blanco y negro pasa a color al pasar el mouse o tocarla.
  */
 export function Credits() {
   const root = useRef<HTMLElement>(null);
@@ -66,22 +66,31 @@ export function Credits() {
 
       <ul className={s.members}>
         {indigo.team.map((m) => {
-          const color = inColor.has(m.name);
+          const name = m.name;
+          const bw = "bw" in m ? m.bw : undefined;
+          const color = inColor.has(name);
           return (
-            <li key={m.name} className={s.member} data-cursor={`Hola, ${m.name.split(" ")[0]}`}>
-              <button
-                type="button"
-                className={`${s.photo} ${color ? s.isColor : ""}`}
-                aria-pressed={color}
-                aria-label={`Ver a ${m.name} en color`}
-                onClick={() => toggle(m.name)}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.bw} alt={`Retrato de ${m.name}`} loading="lazy" decoding="async" draggable={false} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.color} alt="" aria-hidden className={s.color} loading="lazy" decoding="async" draggable={false} />
-              </button>
-              <p className={`serif ${s.name}`}>— {m.name}</p>
+            <li key={name} className={s.member} data-cursor={`Hola, ${name.split(" ")[0]}`}>
+              {bw ? (
+                <button
+                  type="button"
+                  className={`${s.photo} ${s.toggle} ${color ? s.isColor : ""}`}
+                  aria-pressed={color}
+                  aria-label={`Ver a ${name} en color`}
+                  onClick={() => toggle(name)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={bw} alt={`Retrato de ${name}`} loading="lazy" decoding="async" draggable={false} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.color} alt="" aria-hidden className={s.color} loading="lazy" decoding="async" draggable={false} />
+                </button>
+              ) : (
+                <figure className={s.photo}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.color} alt={`Retrato de ${name}`} loading="lazy" decoding="async" draggable={false} />
+                </figure>
+              )}
+              <p className={`serif ${s.name}`}>— {name}</p>
             </li>
           );
         })}

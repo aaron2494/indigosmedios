@@ -62,9 +62,9 @@ export const indigo = {
   closing: ["Un equipo involucrado de principio a fin.", "Relaciones construidas a largo plazo."],
   /** Con `bw`, la foto arranca en blanco y negro y pasa a color al pasar el mouse o tocarla. */
   team: [
-    { name: "Majo Ripa", color: "/fotos/equipo/majo-color.webp" },
+    { name: "Majo Ripa", bw: "/fotos/equipo/majo-bn.webp", color: "/fotos/equipo/majo-color.webp" },
     { name: "Martina López Adam", bw: "/fotos/equipo/martina-bn.webp", color: "/fotos/equipo/martina-color.webp" },
-    { name: "Luna Valbuena", color: "/fotos/equipo/luna-color.webp" },
+    { name: "Luna Valbuena", bw: "/fotos/equipo/luna-bn.webp", color: "/fotos/equipo/luna-color.webp" },
   ],
 };
 

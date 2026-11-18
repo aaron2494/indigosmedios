@@ -35,7 +35,7 @@ convierte en ventana, la ventana en imagen, la imagen en galería, la galería e
 ### Home
 1. Negro índigo profundo. Aparece **INDIGO** gigante, a sangre, con la palabra
    funcionando como máscara: dentro de las letras se ve material de campañas en movimiento.
-2. Debajo, en editorial: *"Medios pensados para tu marca."*
+2. Debajo, en editorial: *"Pensamos medios para tu marca."*
 3. Al hacer scroll, las letras crecen hasta que la "O" se vuelve una **ventana** que se
    abre y ocupa el viewport: entramos a la campaña.
 4. Alrededor del nombre (ahora pequeño y anclado arriba, convertido en la navegación)
@@ -136,7 +136,7 @@ aprendizaje. Al final entiende qué hace Indigo porque **lo vio hacerlo**.
 
 ### Home
 - Una hoja en blanco: *"Toda campaña empieza con una marca."* Un cursor de texto titila.
-- Se escribe: *"Medios pensados para tu marca."* Debajo aparecen, como notas al margen,
+- Se escribe: *"Pensamos medios para tu marca."* Debajo aparecen, como notas al margen,
   las cuatro palabras: Estrategia. Medios. Negociación. Seguimiento.
 - Detrás, fotos de marcas reales en la vida real (vía pública, pantallas) aparecen como
   "referencias pegadas" en un tablero. Dato: **20 años** como sello en el borde.
@@ -210,7 +210,7 @@ quien sólo scrollea.
 
 ### Home
 - Collage en reposo con micro-deriva (todo respira). En el centro, en tipografía enorme:
-  *"Medios pensados para tu marca."* Rodeando: una pantalla LED, un cartel de vía pública,
+  *"Pensamos medios para tu marca."* Rodeando: una pantalla LED, un cartel de vía pública,
   un frame de streaming, un micrófono de radio, una activación. Sin explicar nada, el
   usuario ya entiende el alcance.
 

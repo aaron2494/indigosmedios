@@ -26,7 +26,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "INDIGO — Medios pensados para tu marca",
+  title: "INDIGO — Pensamos medios para tu marca",
   description:
     "Estrategia. Medios. Negociación. Seguimiento. Todo lo que una campaña necesita para funcionar, en un mismo equipo. 20 años en el mercado.",
 };

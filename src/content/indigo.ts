@@ -20,7 +20,7 @@ export const chapters: { id: Chapter; label: string }[] = [
 export type MediaItem = { src: string; alt: string; kind: string };
 
 export const home = {
-  headline: "Medios pensados para tu marca.",
+  headline: "Pensamos medios para tu marca.",
   statement: [
     "Todo lo que una campaña",
     "necesita para funcionar,",

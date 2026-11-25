@@ -51,7 +51,7 @@ export const home = {
 export const indigo = {
   title: ["Un equipo", "que está cerca."],
   philosophy:
-    "Conocemos las marcas con las que trabajamos. Entendemos sus objetivos, sus desafíos y su contexto, y pensamos los medios en función de eso.",
+    "Conocemos las marcas con las que trabajamos. Entendemos sus objetivos, sus desafíos y su contexto. Pensamos los medios en función de eso.",
   noFormula: "No trabajamos con fórmulas cerradas.",
   verbs: [
     { word: "Planificamos." },
